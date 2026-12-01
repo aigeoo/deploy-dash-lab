@@ -1,0 +1,7 @@
+(1, 'payments-service:1.4.2', 'prod', 'executed', 'alice', 'bob')
+(2, 'payments-service:1.4.3', 'staging', 'executed', 'alice', 'bob')
+(3, 'payments-service:1.4.2', 'prod', 'executed', 'alice', None)
+(4, 'payments-service:1.4.2', 'prod', 'executed', 'alice', None)
+(5, 'payments-service:1.4.3', 'staging', 'executed', 'alice', 'bob')
+(6, 'payments-service:1.4.2', 'prod', 'executed', 'alice', None)
+(7, 'payments-service:1.4.2', 'prod', 'executed', 'alice', None)

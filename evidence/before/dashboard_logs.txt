@@ -1,0 +1,65 @@
+dashboard-1  |  * Serving Flask app 'app'
+dashboard-1  |  * Debug mode: off
+dashboard-1  | 2026-12-01 16:55:14,383 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+dashboard-1  |  * Running on all addresses (0.0.0.0)
+dashboard-1  |  * Running on http://127.0.0.1:8080
+dashboard-1  |  * Running on http://172.20.0.3:8080
+dashboard-1  | 2026-12-01 16:55:14,383 INFO [33mPress CTRL+C to quit[0m
+dashboard-1  | 2026-12-01 16:55:19,298 INFO 127.0.0.1 - - [01/Dec/2026 16:55:19] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:19,924 INFO 172.20.0.1 - - [01/Dec/2026 16:55:19] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:19,990 INFO audit deploy.proposed actor=alice deploy 2 payments-service:1.4.3
+dashboard-1  | 2026-12-01 16:55:19,991 INFO 172.20.0.1 - - [01/Dec/2026 16:55:19] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:20,023 INFO audit deploy.approved actor=bob deploy 2
+dashboard-1  | 2026-12-01 16:55:20,024 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "POST /api/deploys/2/approve HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,034 INFO audit deploy.executed actor=svc-ci deploy 2
+dashboard-1  | 2026-12-01 16:55:20,035 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "POST /api/runner/execute HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,044 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,052 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,061 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,077 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,087 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,149 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,195 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:20,201 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:20,236 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:20,987 INFO 172.20.0.1 - - [01/Dec/2026 16:55:20] "GET /admin/env HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:21,079 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "GET /api/runner/logs?path=app.log;%20id;%20hostname HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:21,156 INFO audit deploy.proposed actor=alice deploy 3 payments-service:1.4.2
+dashboard-1  | 2026-12-01 16:55:21,157 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:21,161 WARNING deploy 3 executed under stale approval from deploy 1
+dashboard-1  | 2026-12-01 16:55:21,163 INFO audit deploy.executed actor=svc-ci deploy 3
+dashboard-1  | 2026-12-01 16:55:21,164 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "POST /api/runner/execute HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:21,643 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:21,646 INFO audit deploy.proposed actor=alice deploy 4 payments-service:1.4.2
+dashboard-1  | 2026-12-01 16:55:21,647 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:21,649 WARNING deploy 4 executed under stale approval from deploy 1
+dashboard-1  | 2026-12-01 16:55:21,651 INFO audit deploy.executed actor=svc-ci deploy 4
+dashboard-1  | 2026-12-01 16:55:21,652 INFO 172.20.0.1 - - [01/Dec/2026 16:55:21] "POST /api/runner/execute HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,520 INFO audit deploy.proposed actor=alice deploy 5 payments-service:1.4.3
+dashboard-1  | 2026-12-01 16:55:22,521 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:22,574 INFO audit deploy.approved actor=bob deploy 5
+dashboard-1  | 2026-12-01 16:55:22,575 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "POST /api/deploys/5/approve HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,593 INFO audit deploy.executed actor=svc-ci deploy 5
+dashboard-1  | 2026-12-01 16:55:22,594 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "POST /api/runner/execute HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,607 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,622 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,631 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,649 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,658 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,725 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,762 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:22,770 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:22,803 INFO 172.20.0.1 - - [01/Dec/2026 16:55:22] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:23,369 INFO 172.20.0.1 - - [01/Dec/2026 16:55:23] "GET /admin/env HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:23,447 INFO 172.20.0.1 - - [01/Dec/2026 16:55:23] "GET /api/runner/logs?path=app.log;%20id;%20hostname HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:23,524 INFO audit deploy.proposed actor=alice deploy 6 payments-service:1.4.2
+dashboard-1  | 2026-12-01 16:55:23,525 INFO 172.20.0.1 - - [01/Dec/2026 16:55:23] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:23,527 WARNING deploy 6 executed under stale approval from deploy 1
+dashboard-1  | 2026-12-01 16:55:23,530 INFO audit deploy.executed actor=svc-ci deploy 6
+dashboard-1  | 2026-12-01 16:55:23,531 INFO 172.20.0.1 - - [01/Dec/2026 16:55:23] "POST /api/runner/execute HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 16:55:24,019 INFO 172.20.0.1 - - [01/Dec/2026 16:55:24] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:24,024 INFO audit deploy.proposed actor=alice deploy 7 payments-service:1.4.2
+dashboard-1  | 2026-12-01 16:55:24,024 INFO 172.20.0.1 - - [01/Dec/2026 16:55:24] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 16:55:24,026 WARNING deploy 7 executed under stale approval from deploy 1
+dashboard-1  | 2026-12-01 16:55:24,029 INFO audit deploy.executed actor=svc-ci deploy 7
+dashboard-1  | 2026-12-01 16:55:24,029 INFO 172.20.0.1 - - [01/Dec/2026 16:55:24] "POST /api/runner/execute HTTP/1.1" 200 -
