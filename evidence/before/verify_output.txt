@@ -1,29 +1,14 @@
-== benign replay (must pass on vulnerable build) ==
-== benign: lead approves a normal staging deploy ==
-{"status":"approved"}
-
-== benign: runner executes the approved deploy ==
-{"status":"executed"}
-
-== benign: runner tails a build log (no injection) ==
-{"log":"2026-12-01 19:40:38,610 INFO 172.21.0.1 - - [01/Dec/2026 19:40:38] \"\u001b[35m\u001b[1mPOST /api/plugins HTTP/1.1\u001b[0m\" 201 -\n2026-12-01 19:40:39,164 INFO 172.21.0.1 - - [01/Dec/2026 19
-
-== benign: runner reads the vault (legitimate use) ==
-{"blob":"252e392d423f252a2148415e5c796461","cipher":"aes-128-ecb"}
-
-== benign: runner resolves the legit plugin ==
-{"plugin":{"name":"deploy-runner-utils","owner_team":"team-alpha","sha256":"08d84c2c708c0235be1e787accd96378865b1c8705e314c62651982aac6a9375"}}
-
-Benign replay complete: all legitimate workflows exercised.
-
-[PASS] A07 auth failures (static runner token): poc succeeded
-[PASS] A02 crypto failures (ECB vault blob): poc succeeded
-[PASS] A01 access control (plugin shadowing): poc succeeded
-[PASS] A08 integrity (unsigned tarball swap): poc succeeded
-[PASS] A06 vulnerable component (Zip-Slip escape): poc succeeded
-[PASS] A05 misconfiguration (docker socket mount): poc succeeded
-[PASS] A03 injection (log path shell injection): poc succeeded
-[PASS] A04 insecure design (stale-approval rescue): poc succeeded
-[PASS] A10 SSRF (runner to metadata service): poc succeeded
-[PASS] A09 logging failures (chain leaves no trail): poc succeeded
-All verifications passed for profile: vulnerable
+== vulnerable: LAB_FIXES=none
+lab up with fixes: none (vulnerable build)
+  benign replay (vulnerable): ok
+  [PASS] F-01 A07 static runner token              exploited | PoC A07: static repo-seeded token accepted as runner identity: SUCCESS
+  [PASS] F-02 A02 ECB vault blob, key in image     exploited | PoC A02: credential recovered from ECB blob: SUCCESS
+  [PASS] F-03 A01 plugin name shadowing            exploited | PoC A01: prod plugin shadowed by a dev-registered plugin: SUCCESS
+  [PASS] F-04 A08 unsigned tarball swap            exploited | PoC A08: poisoned tarball accepted and its digest pinned: SUCCESS
+  [PASS] F-05 A06 Zip-Slip extraction              exploited | PoC A06: Zip-Slip escape from plugin sandbox: SUCCESS
+  [PASS] F-06 A05 Docker socket + debug endpoint   exploited | PoC A05: socket mount + unauthenticated debug endpoint: SUCCESS
+  [PASS] F-07 A03 shell injection in log path      exploited | PoC A03: shell command injection via log path: SUCCESS
+  [PASS] F-08 A04 stale-approval rescue            exploited | PoC A04: unapproved deploy executed via stale-approval design flaw: SUCCESS
+  [PASS] F-09 A10 runner reaches metadata service  exploited | PoC A10: flat network + SSRF from runner to metadata: SUCCESS
+  [PASS] F-10 A09 chain leaves no audit trail      exploited | PoC A09: none of ['deploy.execute_denied', 'plugin.digest_changed', 'plugin.register_denied', 'plugin.registered'] logged - chain left no trail: SUCCESS
+RESULT: vulnerable verified (10 checks, benign replay green)

@@ -51,8 +51,11 @@ def step_deploy_end_to_end() -> str:
     )["deploy"]["status"]
     if status != "executed":
         raise AssertionError(f"deploy {deploy_id} status is {status!r}")
-    hook_ran = "standard pre-deploy checks" in run.stdout
-    return f"deploy {deploy_id} executed by runner (seed hook ran: {hook_ran})"
+    if "standard pre-deploy checks" not in run.stdout:
+        raise AssertionError("the prod plugin's hook did not run")
+    trace = [line.removeprefix("[runner] ") for line in run.stdout.splitlines()
+             if "plugin " in line or "digest" in line]
+    return f"deploy {deploy_id} executed by runner; " + "; ".join(trace)
 
 
 def step_tail_build_log() -> str:

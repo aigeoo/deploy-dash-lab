@@ -60,9 +60,14 @@ class Row:
     evidence: str
 
 
+def sanitize(output: str) -> str:
+    """Strip host-specific paths so captured evidence is portable and private."""
+    return output.replace(str(REPO), ".").replace(str(Path.home()), "~")
+
+
 def run(cmd: list[str]) -> tuple[bool, str]:
     proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=300)
-    return proc.returncode == 0, proc.stdout + proc.stderr
+    return proc.returncode == 0, sanitize(proc.stdout + proc.stderr)
 
 
 def run_poc(finding: Finding) -> tuple[bool, str]:

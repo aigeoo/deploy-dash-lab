@@ -96,6 +96,12 @@ owns the namespace and already owned the plugin). After tuning, precision is
   legitimate to D-3.
 - **Metadata access after A10 is fixed**: blocked traffic never reaches the
   sensor. A network-layer sensor (DNS or flow logs) would see the attempt.
+- **Rejected runner credentials**: on the hardened build, the static-token
+  attempts from the PoCs are logged as `auth.runner_denied`, but no rule
+  alerts on them (see `evidence/after/audit_log.jsonl`). A rate-based rule
+  (for example, ≥ 3 denials in 5 minutes) is the obvious next rule; it was
+  not added because the detection-only profile cannot exercise it (A07 off
+  means the static token is accepted).
 - **Zip-Slip and shell injection (F-05, F-07)**: no dedicated rule. The
   hardened build blocks them, and the runner logs `refusing plugin` and the
   dashboard logs HTTP 400. A host-level sensor (auditd or Falco) would be

@@ -21,15 +21,18 @@ from pathlib import Path
 
 from labkit.client import REPO, compose, db_rows
 from scripts.demo import EVIDENCE_DIRS, load_evidence, scoreboard
+from tests.verify import sanitize
 
 EVIDENCE = REPO / "evidence"
-SERVICES = ("dashboard", "runner", "mirror", "metadata")
+# The runner container only idles; deploy output is captured by the benign
+# replay logs (runner.py runs through `docker compose exec`).
+SERVICES = ("dashboard", "mirror", "metadata")
 
 
 def run_logged(args: list[str], log_file: Path) -> None:
     print(f"$ {' '.join(args)}", flush=True)
     proc = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
-    log_file.write_text(proc.stdout + proc.stderr)
+    log_file.write_text(sanitize(proc.stdout + proc.stderr))
     print(proc.stdout.splitlines()[-1] if proc.stdout.strip() else "(no output)")
 
 

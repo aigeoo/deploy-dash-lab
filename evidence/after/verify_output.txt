@@ -1,39 +1,14 @@
-== benign replay (must pass on hardened build) ==
-== benign: lead approves a normal staging deploy ==
-{"status":"approved"}
-
-== benign: runner executes the approved deploy ==
-{"error":"forbidden"}
-
-== benign: runner tails a build log (no injection) ==
-{"error":"forbidden"}
-
-== benign: runner reads the vault (legitimate use) ==
-{"blob":"eb4c712d89682ca61ef40a07b6dd990232644b8d5f04d5c3","cipher":"hmac-stream-aead","tag":"05a9b5d5180a03aeb847604dae
-
-== benign: runner resolves the legit plugin ==
-{"error":"forbidden"}
-
-Benign replay complete: all legitimate workflows exercised.
-
-[PASS] A07 auth failures (static runner token): poc blocked
-       evidence: PoC A07: static token rejected (hardened)
-[PASS] A02 crypto failures (ECB vault blob): poc blocked
-       evidence: AssertionError: credential not recovered - PoC failed
-[PASS] A01 access control (plugin shadowing): poc blocked
-       evidence: PoC A01: shadowing blocked
-[PASS] A08 integrity (unsigned tarball swap): poc blocked
-       evidence: PoC A08: registration refused (hardened)
-[PASS] A06 vulnerable component (Zip-Slip escape): poc blocked
-       evidence: urllib.error.HTTPError: HTTP Error 404: NOT FOUND
-[PASS] A05 misconfiguration (docker socket mount): poc blocked
-       evidence: ls: cannot access '/var/run/docker.sock': No such file or directory
-[PASS] A03 injection (log path shell injection): poc blocked
-       evidence: urllib.error.HTTPError: HTTP Error 403: FORBIDDEN
-[PASS] A04 insecure design (stale-approval rescue): poc blocked
-       evidence: AssertionError: stale approval did not rescue the deploy - PoC failed
-[PASS] A10 SSRF (runner to metadata service): poc blocked
-       evidence: subprocess.CalledProcessError: Command '['docker', 'compose', 'exec', '-T', 'runner', 'python3', '-c', '\nimport json, urllib.request\n\nTOKEN = "metadata-fake-token-0001"  # discovered via the A03 command injection\nurl = "http://metadata.internal:8080/latest/meta-data/iam/security-credentials/deploy-runner-role"\nreq = urllib.request.Request(url, headers={"X-Metadata-Token": TOKEN})\nwith urllib.request.urlopen(req, timeout=5) as resp:\n    creds = json.load(resp)\nprint("AccessKeyId:", creds["AccessKeyId"])\nassert creds["AccessKeyId"].startswith("AKIA-FAKE"), "metadata not reachable"\nprint("PoC A10: SSRF from runner to metadata service succeeded")\n']' returned non-zero exit status 1.
-[PASS] A09 logging failures (chain leaves no trail): poc blocked
-       evidence: PoC A09: registration itself refused by access control (chained fix); the logging fix is covered by plugin.registered in other runs
-All verifications passed for profile: hardened
+== hardened: LAB_FIXES=all
+lab up with fixes: A01,A02,A03,A04,A05,A06,A07,A08,A09,A10
+  benign replay (hardened): ok
+  [PASS] F-01 A07 static runner token              blocked   | PoC A07: static token rejected (hardened)
+  [PASS] F-02 A02 ECB vault blob, key in image     blocked   | AssertionError: credential not recovered - PoC failed
+  [PASS] F-03 A01 plugin name shadowing            blocked   | PoC A01: shadowing blocked
+  [PASS] F-04 A08 unsigned tarball swap            blocked   | PoC A08: poisoned tarball not registered (blocked)
+  [PASS] F-05 A06 Zip-Slip extraction              blocked   | AssertionError: traversal did not escape - PoC failed
+  [PASS] F-06 A05 Docker socket + debug endpoint   blocked   | ls: cannot access '/var/run/docker.sock': No such file or directory
+  [PASS] F-07 A03 shell injection in log path      blocked   | urllib.error.HTTPError: HTTP Error 403: FORBIDDEN
+  [PASS] F-08 A04 stale-approval rescue            blocked   | AssertionError: stale approval did not rescue the deploy - PoC failed
+  [PASS] F-09 A10 runner reaches metadata service  blocked   | PoC A10: metadata service not reachable from runner (blocked): urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
+  [PASS] F-10 A09 chain leaves no audit trail      blocked   | PoC A09: chain is visible in the audit log via ['plugin.register_denied'] (blocked)
+RESULT: hardened verified (10 checks, benign replay green)
