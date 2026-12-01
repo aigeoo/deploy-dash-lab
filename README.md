@@ -1,153 +1,206 @@
 # Deploy-dash Lab
 
-A deliberately vulnerable internal deployment dashboard and the security
-project built around it: a complete kill chain ("poisoned artifact") mapped to
-all ten OWASP Top 10 (2021) categories, with per-finding proofs of concept, a
-remediation phase, and detection controls verified before and after.
+A self-contained security lab built around an internal deployment dashboard.
+It includes:
+
+- a "poisoned artifact" kill chain from a developer account to the cloud
+  credential, with one weakness per OWASP Top 10 (2021) category;
+- a proof of concept for every step;
+- a fix for every step, each shown to block its own step on its own;
+- four detection rules with measured precision and recall.
+
+> **Submission details (to complete before submitting)**
+> - Author: *TODO*
+> - Repository URL and commit or tag to review: *TODO*
+> - Walkthrough recording: *TODO*
+> - Time spent: *TODO*
 
 ## Project and lane
 
-- **Lane**: Cybersecurity ("An authorized security lab with findings, fixes,
-  and verification").
-- **Problem**: internal deploy platforms hold the keys to production, yet the
-  path from a low-privilege developer account to cloud credentials is rarely
-  mapped end to end. This lab builds that path, proves each step, then closes
-  each step.
-- **Intended user**: security engineers and platform teams who want a
-  reproducible lab demonstrating how a plugin/supply-chain compromise
-  escalates inside a deploy pipeline.
-- **Main workflow**: run the lab → replay benign traffic → run the 10-step
-  kill chain (vulnerable build) → apply remediation per finding → re-run and
-  show every step blocked while benign traffic still works.
+- **Lane**: Cybersecurity: "an authorized security lab with findings, fixes,
+  and verification".
+- **Problem**: internal deploy platforms hold the keys to production. The
+  path from a low-privilege developer to cloud credentials (plugin
+  registries, artifact mirrors, approvals, runner isolation) is rarely tested
+  end to end.
+- **Intended user**: security and platform engineers who want a reproducible
+  example of a supply-chain compromise inside a deploy pipeline, and of
+  controls that measurably stop it.
+- **Main workflow**:
+  1. Start the vulnerable build.
+  2. Show the legitimate deploy flow and the 10-step chain succeeding.
+  3. Start the hardened build.
+  4. Show the same flow green and every step blocked.
+  5. Prove each fix on its own (isolation).
+  6. Show detection catching the attempts.
 
 ## Requirements and status
 
-Acceptance criteria with per-criterion evidence links live in
-[`docs/acceptance.md`](docs/acceptance.md). Summary:
+Full criteria, with evidence links and post-implementation amendments, are
+in [`docs/acceptance.md`](docs/acceptance.md). The captured results are in
+[`evidence/SUMMARY.md`](evidence/SUMMARY.md).
 
 | Criterion | Status |
 | --- | --- |
-| 10 OWASP categories seeded as documented weaknesses | ✅ (`docs/findings.md`) |
-| Every PoC succeeds on the vulnerable build | ✅ (`evidence/before/verify_output.txt`) |
-| Kill chain produces no audit trail on the vulnerable build (detection gap) | ✅ (`poc/poc_a09_logging.py`) |
-| Remediations for all 10 findings | ✅ (`docs/remediation.md`, `HARDENED=1` gates) |
-| All PoCs blocked after hardening, benign flow intact | ✅ (`evidence/after/verify_output.txt`) |
-| Detection controls (D-1..D-4) with FP/FN analysis and runbook | ✅ (`scripts/detect.py`, `docs/detection.md`, `docs/runbook.md`) |
-| Reviewer can reproduce from scratch | ✅ this README |
+| 10 OWASP categories seeded and documented | ✅ |
+| Every PoC succeeds on the vulnerable build, benign replay green | ✅ |
+| Every PoC blocked on the hardened build, benign replay green | ✅ |
+| Every PoC blocked by **its own** fix alone (isolation), benign replay green | ✅ |
+| Detection gap proven on the vulnerable build | ✅ |
+| Four detection rules, with measured precision and recall, false positives and negatives, and a runbook | ✅ |
+| No hardened-profile secret in Git | ✅ |
+| One remediation commit per finding (AC-3) | ⚠️ partial: one gate per fix, grouped commits |
 
 ## Setup and run
 
-Requirements: Docker Engine ≥ 24 with compose v2, GNU make, Python 3.11+ on
-the host, `curl`.
+**Requirements**:
+
+- Linux or macOS with Docker Engine ≥ 24 and **Docker Compose ≥ 2.24** (the
+  infrastructure overlays use `!override`);
+- Python ≥ 3.11 on the host (standard library only);
+- GNU make.
+
+Tested with Docker 29.1, Compose 2.40 and Python 3.12 on Ubuntu 24.04.
+
+> **Warning**: the *vulnerable* build mounts the host Docker socket into the
+> runner container (finding F-06). The PoC only sends a read-only `_ping`,
+> but run the lab in a VM if a container-to-host path is unacceptable on your
+> machine. The hardened build removes the mount.
 
 ```bash
-# Build and start the lab (first run builds four images).
-make lab-up
+make help              # list all targets
 
-# Confirm health.
-python3 tests/smoke.py
-
-# Run benign traffic + all 10 PoCs against the vulnerable build.
-make verify              # expects: every PoC succeeds
-
-# Same scenario on the hardened build (HARDENED=1 + infra overrides).
-make lab-reset-hardened
-make verify-hardened     # expects: every PoC blocked, benign still green
-
-# Before/after scoreboard (resets the lab twice, prints one table).
-make demo
-
-# Capture evidence.
-make evidence            # writes evidence/before/  (run on vulnerable build)
-make evidence-after      # writes evidence/after/   (run on hardened build)
-
-# Tear down (removes volumes: fresh state next time).
-make lab-down
+make verify            # vulnerable build: benign green, 10/10 PoCs succeed
+make verify-hardened   # hardened build: benign green, 10/10 PoCs blocked
+make verify-isolation  # each PoC blocked with only its own fix (~4 min)
+make metrics           # detection precision/recall on a detection-only lab
+make demo              # all three profiles in one scoreboard (~5 min)
+make evidence          # regenerate everything under evidence/ (~8 min)
+make lab-down          # stop and delete volumes
 ```
 
-Expected results on the vulnerable build: all 10 PoCs print `SUCCESS`, the
-benign replay completes, and `evidence/before/` contains the captured logs,
-audit dump and verify output. On the hardened build the same PoCs exit
-non-zero (blocked) while the benign replay still succeeds.
+Every `verify*` target starts the lab from a clean state, and the first run
+generates `.env` with random secrets. For manual exploration:
 
-> **Warning**: the *vulnerable* profile mounts the host Docker socket into
-> the `runner` container (this is finding F-06). Run it only inside a VM or
-> on a machine where you accept that a container escape path exists by
-> design; the hardened profile removes the mount.
+```bash
+python3 -m labkit.lab up none      # vulnerable; or: all, or a list such as A03,A07
+make smoke                         # services answer
+make benign                        # legitimate workflows
+bash poc/poc_a01_access_control.sh # any single PoC
+make detect                        # current alerts
+make audit                         # audit log as JSON lines
+```
+
+**Expected results**:
+
+- each `verify*` target ends with `RESULT: <profile> verified (10 checks,
+  benign replay green)` and exits with 0;
+- `make metrics` prints a table in which every rule reaches recall 1.00 and
+  precision 1.00. See `docs/detection.md` for why this is an upper bound.
 
 ## Demo and access
 
-- **One-command demo**: `make demo` - resets the lab twice and prints the
-  full before/after scoreboard (10 findings, EXPLOITED → BLOCKED), followed
-  by the detection engine's output on the hardened audit trail.
-- **Walkthrough**: start with `docs/threat-model.md` (chain diagram), then run
-  `make lab-up && make verify` and watch each PoC output - it is the demo,
-  scripted. `evidence/before/` and `evidence/after/` hold captured runs.
-- **Services** (while the lab is up):
-  - dashboard API: http://127.0.0.1:8080 (e.g. `/healthz`, `/api/deploys`)
-  - artifact mirror: http://127.0.0.1:8081/fetch?path=deploy-runner-utils.tar.gz
-- **Seed identities** (lab-only, fake by design):
-  `alice/dev-alice-key-7734` (dev), `bob/lead-bob-key-9121` (lead),
-  runner token `svc-ci-static-token-0001` - the token itself is finding F-01.
-- **CI**: GitHub Actions runs both verify profiles on every push
-  (`.github/workflows/verify.yml`).
+- **Scoreboard**: `make demo`, or `python3 -m scripts.demo --from evidence`
+  to render the captured run instantly.
+- **Walkthrough order**:
+  1. `docs/threat-model.md` (scope and chain);
+  2. `make verify` and `make verify-hardened`;
+  3. `make verify-isolation`;
+  4. `make metrics`;
+  5. `docs/runbook.md`.
+- **Services while the lab is up**:
+  - dashboard API at `http://127.0.0.1:8080` (`/healthz` lists the active
+    fixes);
+  - mirror at `http://127.0.0.1:8081`.
+- **Seed identities** (fake, lab only):
+  - `alice` / `dev-alice-key-7734` (developer, `team-alpha`);
+  - `bob` / `lead-bob-key-9121` (lead, `platform`);
+  - runner token `svc-ci-static-token-0001` (this token *is* finding F-01).
+- **CI**: `.github/workflows/verify.yml` runs lint and then the three profiles
+  on every push.
 
 ## Architecture and decisions
 
-```
-┌─────────┐   edge    ┌────────────┐   internal   ┌────────┐
-│attacker │──────────►│ dashboard  ├─────────────►│ mirror │
-└─────────┘           │  (Flask)   │              └────────┘
-                      └─────┬──────┘        ▲            ▲
-                            │ proposes/     │            │ pulls tarballs
-                            │ approves      │            │ (plain HTTP)
-                      ┌─────▼──────┐   ┌────┴─────┐      │
-                      │  runner    │   │ metadata │◄─────┘ (flat net = F-09)
-                      │ (docker    │   │ (cloud   │
-                      │  socket =  │   │  creds)  │
-                      │  F-05)     │   └──────────┘
-                      └────────────┘
-```
+See [`docs/architecture.md`](docs/architecture.md) for the topology diagrams
+(vulnerable and hardened), component responsibilities, API table, data
+model, deploy control flow, and eight recorded decisions with the
+alternatives and trade-offs.
 
-- `lab/dashboard` - Flask app: auth, plugin registry, deploy state machine,
-  vault, audit log. SQLite on a volume.
-- `lab/runner` - build executor: downloads plugin tarballs, extracts, runs
-  `hook.sh`, reports back. Holds the Docker socket (F-05) and the static
-  token (F-01).
-- `lab/mirror` - unauthenticated internal artifact store (F-04).
-- `lab/metadata` - cloud-metadata stand-in, crown-jewel credential (F-09).
-- `poc/` - one PoC per OWASP category, each printing `SUCCESS` when the
-  weakness is exploitable.
-- `benign/replay.sh` - the legitimate workflows that must survive hardening.
-- `tests/verify.py` - the before/after harness (`--profile vulnerable|hardened`).
+In short:
 
-Key decisions and their tradeoffs are recorded in `docs/findings.md` (per
-finding: weakness, conditions, evidence, impact, limitations) and
-`docs/remediation.md` (per fix: control, verification). Each fix is a
-`hardened("A0x")`-gated code path, so the before/after diff for any finding
-is the code under that gate, and fixes can be individually isolated with
-`HARDENED_SKIP` for defence-in-depth analysis.
+- there are four services: dashboard, runner, mirror and metadata;
+- one code base serves both builds, and every fix sits behind
+  `fixed("A0x")`, switched by `LAB_FIXES`;
+- two infrastructure fixes are Compose overlays in `compose/`;
+- `labkit/` holds the host-side tooling that every script shares.
+
+| Path | Contents |
+| --- | --- |
+| `lab/` | Service code, Dockerfiles, seed plugin, shared `labconfig.py` |
+| `compose/` | Infrastructure fix overlays (A05, A10) |
+| `poc/` | One PoC per finding; exit 0 = exploited |
+| `benign/replay.py` | Legitimate workflows that every profile must keep working |
+| `tests/` | Smoke check and the verification harness |
+| `scripts/` | Detection rules, detection metrics, demo, evidence capture |
+| `docs/` | Threat model, findings, remediation, detection, runbook, architecture, acceptance |
+| `evidence/` | Captured runs (see `evidence/SUMMARY.md`) |
 
 ## Verification and limitations
 
-- **Before/after harness**: `make verify` (vulnerable) and
-  `make verify-hardened` (hardened) run the *same* PoC suite and assert
-  opposite outcomes, plus the benign replay in both profiles - this is the
-  "expected legitimate behaviour" check.
-- **Evidence**: `evidence/before/` (vulnerable run), `evidence/after/`
-  (hardened run, includes the audit trail showing `plugin.registered` /
-  `plugin.digest_changed` events and a D-2 alert).
-- **Scoreboard**: `make demo` reproduces the full comparison in one screen.
-- **Limitations** (full list in `docs/acceptance.md`): simulated lab only; the
-  Zip-Slip helper models a CVE class rather than a specific CVE; the metadata
-  stand-in simplifies real IMDS; detection covers the chain's observable
-  moments, not host-level persistence.
+**Verification** is done by `tests/verify.py` in three profiles:
+
+- **vulnerable**: every PoC must succeed;
+- **hardened**: every PoC must be blocked;
+- **isolation**: each PoC must be blocked with only its own fix.
+
+The strict benign replay (`benign/replay.py`) runs in every profile and fails
+on any non-2xx response. It includes a real runner deploy and a legitimate
+plugin release. Detection is measured separately on a detection-only lab
+(`docs/detection.md`).
+
+**Failure handling and recovery**:
+
+- the runner aborts on a digest mismatch (exit code 3) or an unsafe archive
+  (exit code 4), and never reports such a deploy as executed;
+- services refuse to start if a fix needs a secret that is missing;
+- `docs/runbook.md` covers containment, eradication and recovery for each
+  alert;
+- `make lab-down` and `labkit.lab up` always rebuild from a clean state.
+
+**Known limitations**:
+
+- this is a simulated container lab, not a production system;
+- detection results are an upper bound: the rules and the attack samples
+  both come from this chain;
+- the mirror token is a shared publishing credential; per-team artifact
+  signing would be stronger;
+- the audit log lives in the application database and is not tamper-evident;
+- the runner bootstraps from a long-lived node key; production would use
+  workload identity;
+- the metadata service simplifies IMDS;
+- Zip-Slip models a vulnerability class, not one specific CVE;
+- AC-3 is only partly met (see `docs/acceptance.md`).
+
+**Next improvement**: sign plugin tarballs per team (cosign) and have the
+runner verify signatures. This would remove the shared mirror token from the
+trust chain and close the compromised-owner blind spot in D-2.
 
 ## Credits and contribution
 
-- All lab code, PoCs, docs and detection design: authored for this project.
-- Runtime dependencies: Flask, Docker, sqlite3 (standard library).
-- AI assistance: used for scaffolding, doc drafting and remediation
-  implementation under direction; the threat model, PoC design, verification
-  methodology and findings analysis were specified and reviewed by the
-  project author.
+- **Dependencies**:
+  - Flask 3.1 (BSD-3-Clause);
+  - gunicorn 23 (MIT);
+  - cryptography 44 (Apache-2.0 / BSD);
+  - the Docker `python:3.12-slim` base image.
+
+  No external code, datasets or assets are reused.
+- **OWASP Top 10 (2021)** is used as the classification scheme.
+- **AI assistance**: Claude (Anthropic) was used for:
+  - drafting and refactoring code and documentation;
+  - reviewing the lab against the challenge requirements;
+  - the hardening and verification rework (isolation profile, strict benign
+    replay, detection metrics).
+
+  *TODO (author): describe your own contribution here: problem choice,
+  threat model, the design of the chain and its fixes, review decisions, and
+  what you changed or verified yourself.*

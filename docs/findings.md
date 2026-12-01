@@ -1,162 +1,205 @@
-# Findings Catalogue
+# Findings
 
-One finding per OWASP Top 10 (2021) category, ordered by the kill chain. Each
-finding states the weakness, conditions, evidence, impact and limitations.
+One finding per OWASP Top 10 (2021) category, ordered along the kill chain
+(see `docs/threat-model.md`). Each entry states the weakness, the conditions,
+evidence, impact, the fix, how the fix is verified, and limitations.
 
-Evidence directory: `evidence/before/` (vulnerable build),
-`evidence/after/` (hardened build, produced by the remediation phase).
+Evidence:
 
----
+- `evidence/before/`: vulnerable build;
+- `evidence/after/`: hardened build;
+- `evidence/isolation/`: each PoC run with **only its own fix** active, which
+  proves that the named control is what blocks it.
 
-## F-01 (A07) Authentication failures - static, non-expiring CI token
+The table in `evidence/SUMMARY.md` shows all three.
 
-- **Weakness**: the build runner authenticates with a static token
-  (`svc-ci-static-token-0001`) committed in `lab/runner/seeds.env`. No expiry,
-  no revocation, shared by every script.
-- **Conditions**: anyone with repository access, or anyone who reads one leaked
-  log/script, holds a valid runner identity permanently.
-- **Evidence**: `poc/poc_a07_auth.sh` - the repo-seeded token is accepted by
-  two runner endpoints (200 responses).
-- **Impact**: the entire chain starts here; runner identity is the pivot into
-  plugin execution and deploy state.
-- **Limitations**: models a shared service credential; real systems add per-node
-  tokens with rotation, which is the recommended fix.
-
-## F-02 (A02) Cryptographic failures - ECB-mode vault blob with baked-in key
-
-- **Weakness**: `/api/vault` returns the cloud credential "encrypted" by
-  XOR-ing each 8-byte block against the same half of a hard-coded key
-  (`deploydash-static-key!!`, visible in image source). Identical plaintext
-  blocks produce identical ciphertext blocks; the key ships beside the data.
-- **Conditions**: read access to the vault endpoint (any lead account) or to
-  the image source.
-- **Evidence**: `poc/poc_a02_crypto.py` - ciphertext hexdump shows repeated
-  blocks; credential `AKIA-FAKE-123` recovered offline using the image key.
-- **Impact**: the crown jewel is recoverable by anyone who can read the blob;
-  "encryption" provides no real protection.
-- **Limitations**: the lab implements an ECB-equivalent transform manually to
-  avoid crypto dependencies; real AES-ECB has the same block-equality property,
-  so the demonstration is faithful to the class.
-
-## F-03 (A01) Broken access control - plugin name shadowing
-
-- **Weakness**: any authenticated user can register a plugin under any name,
-  including `deploy-runner-utils`, the bare name prod pipelines resolve.
-  There is no per-team namespace and no privilege distinction between
-  registering for your own project and shadowing a prod dependency.
-- **Why registration alone redirects prod**: pipelines resolve plugin
-  references by bare name *at run time* (lazy resolution), not by a digest
-  pinned in the pipeline config, so the newest registration under a name wins
-  immediately.
-- **Conditions**: any dev account (`alice`).
-- **Evidence**: `poc/poc_a01_access_control.sh` - dev-registered plugin replaces
-  the seed plugin as the resolution result.
-- **Impact**: attacker chooses the code that later executes inside the runner.
-- **Limitations**: the fix (namespacing) is enforced in the registry, not the
-  mirror; the mirror itself stays unauthenticated (see F-04).
-
-## F-04 (A08) Software and data integrity failures - unsigned tarball over HTTP
-
-- **Weakness**: plugin tarballs are fetched over plain HTTP with no digest
-  verification against a registry-published hash; the mirror accepts pushes
-  from any container. Whoever can reach the mirror controls what the runner
-  executes.
-- **Conditions**: network reachability of the mirror (any internal container)
-  and a registered plugin name (F-03).
-- **Evidence**: `poc/poc_a08_integrity.sh` - poisoned tarball pushed, registered
-  and confirmed as the canonical digest.
-- **Impact**: arbitrary code execution inside the build runner during deploys.
-- **Limitations**: HTTPS alone would not fix this (the mirror has no auth);
-  the real fix is digest pinning at registration + fetch-time verification.
-
-## F-05 (A06) Vulnerable and outdated components - Zip-Slip extraction
-
-- **Weakness**: the runner's tarball extractor trusts archive member names
-  (`../../../pwned/host-pwned.txt` escapes the plugin directory). This models
-  the path-traversal class of real unpacker CVEs without reproducing one.
-- **Conditions**: ability to control a tarball's contents (F-04).
-- **Evidence**: `poc/poc_a06_component.sh` - file written to `/pwned/` inside
-  the runner container, outside the plugin directory.
-- **Impact**: writes anywhere the runner user can reach, including mounted
-  paths; combined with F-06 this is a container escape primitive.
-- **Limitations**: models the flaw class rather than a specific CVE; a real
-  engagement would map to the actual pinned library's advisory.
-
-## F-06 (A05) Security misconfiguration - Docker socket in the runner
-
-- **Weakness**: the runner container mounts `/var/run/docker.sock` "for nested
-  builds"; additionally, the dashboard ships an unauthenticated `/admin/env`
-  debug endpoint that reveals image and environment layout.
-- **Conditions**: command execution inside the runner container (F-05/F-08).
-- **Evidence**: `poc/poc_a05_misconfig.sh` - Docker socket reachable from
-  inside the runner; host daemon answers `_ping`; `/admin/env` open.
-- **Impact**: the host Docker daemon is controllable from the runner, so
-  container escape equals host compromise.
-- **Limitations**: the lab uses the host's real socket; a production fix is a
-  rootless sidecar or sysbox-style nested runtime.
-
-## F-07 (A03) Injection - shell command injection via log path
-
-- **Weakness**: `/api/runner/logs` interpolates the `path` query parameter into
-  a `tail` shell command; `path=app.log; id` executes arbitrary commands in the
-  runner's view of the dashboard API (here: on the dashboard host).
-- **Conditions**: runner identity (F-01) or any injected plugin (F-04/F-05).
-- **Evidence**: `poc/poc_a03_injection.py` - injected command output (`uid=...`)
-  appears in the API response.
-- **Impact**: remote code execution on the dashboard container; combined with
-  F-06 the runner is the staging ground for host compromise.
-- **Limitations**: demonstrated via the runner token rather than a session
-  cookie; the class (shell interpolation) is identical either way.
-
-## F-08 (A04) Insecure design - stale-approval rescue path
-
-- **Weakness**: `/api/runner/execute` accepts a deploy whose *artifact name*
-  was approved by anyone within 48h, even if this specific proposal was never
-  approved and even if the earlier approval was already consumed by an
-  execution. Approval is keyed to the artifact string, not to a specific
-  deploy record, and approvals are effectively reusable.
-- **Conditions**: knowledge of a recently approved artifact name.
-- **Evidence**: `poc/poc_a04_design.py` - a fresh unapproved proposal is
-  executed end-to-end (HTTP 200, status `executed`).
-- **Impact**: the poisoned artifact ships to prod with no human decision.
-- **Limitations**: single-user lab data; the design flaw (approval as a
-  name-scoped, time-windowed, reusable token) is what a real fix must address.
-
-## F-09 (A10) Server-side request forgery - flat network to metadata
-
-- **Weakness**: the `internal` network is flat: the runner (and any plugin it
-  executes) can reach `metadata.internal`, the cloud-metadata stand-in holding
-  the production credential. No segmentation or egress control exists between
-  the build plane and the control plane.
-- **Conditions**: code execution in the runner (F-05/F-07).
-- **Evidence**: `poc/poc_a10_ssrf.py` - credential `AKIA-FAKE-9876543210`
-  fetched from `metadata.internal` from inside the runner container.
-- **Impact**: crown-jewel credential exfiltration - the chain's objective.
-- **Limitations**: models IMDS with a bearer token; a real cloud metadata
-  service enforces hops+role scoping, which mitigates but does not eliminate
-  the class (SSRF from a role-bearing workload is still a live risk).
-
-## F-10 (A09) Security logging and monitoring failures - the chain is silent
-
-- **Weakness**: plugin registration, artifact digest changes and the
-  stale-approval rescue produce no audit events; deploy logs record the
-  artifact *name* but not its digest, so poisoning is not just undetected but
-  also unreconstructable.
-- **Conditions**: always (this is the absence of a control).
-- **Evidence**: `poc/poc_a09_logging.py` - the full chain runs and generates
-  zero `plugin.*` audit events.
-- **Impact**: no detection, no forensics, no alerting; attackers operate
-  invisibly.
-- **Limitations**: remediation here covers structured audit logging + a
-  digest-change alert; a full SIEM pipeline with retention is out of scope.
+| Finding | OWASP | Weakness | Fix (gate) |
+| --- | --- | --- | --- |
+| F-01 | A07 | Static, committed runner token | `fixed("A07")` |
+| F-02 | A02 | ECB-style vault blob, key in image | `fixed("A02")` |
+| F-03 | A01 | Plugin name shadowing | `fixed("A01")` |
+| F-04 | A08 | Unauthenticated mirror, no integrity check | `fixed("A08")` |
+| F-05 | A06 | Zip-Slip in plugin extraction | `fixed("A06")` |
+| F-06 | A05 | Docker socket mount, open debug endpoint | `compose/fix-a05.yml`, `fixed("A05")` |
+| F-07 | A03 | Shell injection in log path | `fixed("A03")` |
+| F-08 | A04 | Stale-approval rescue path | `fixed("A04")` |
+| F-09 | A10 | Runner can reach the credential service | `compose/fix-a10.yml` |
+| F-10 | A09 | The chain leaves no audit trail | `fixed("A09")` + detection D-1..D-4 |
 
 ---
 
-## Limitations noted for the lane
+## F-01 (A07) Identification and authentication failures: static runner token
 
-- All results are **simulated** (container lab); no physical measurements.
-- The chain is deterministic by design (no race conditions), which trades
+- **Weakness**: the runner authenticates with one shared, non-expiring token
+  committed in `lab/runner/seeds.env`.
+- **Conditions**: read access to the repository, or to any log or script that
+  contains the token.
+- **Evidence**: `poc/poc_a07_auth.sh`; the token is accepted by
+  `/api/runner/logs` and `/api/runner/resolve`.
+- **Impact**: a permanent runner identity, which is the pivot for F-07 and F-08.
+- **Fix**: the runner exchanges a node key (from the git-ignored `.env`) at
+  `POST /api/auth/token` for a random token that expires after 5 minutes. Only
+  its SHA-256 is stored. The static token is rejected (`runner_token_valid`).
+- **Verified by**: isolation run with A07 only, where the PoC gets HTTP 403.
+  The benign replay obtains tokens through the new flow.
+- **Limitations**: the node key is still a long-lived bootstrap secret;
+  production would use workload identity (OIDC) instead.
+
+## F-02 (A02) Cryptographic failures: ECB-style vault blob, key in the image
+
+- **Weakness**: the credential is "encrypted" with a block-wise XOR under a
+  key hard-coded in the dashboard source. Equal plaintext blocks give equal
+  ciphertext blocks, and the key ships beside the data.
+- **Conditions**: a lead account, or anyone who obtains the blob and the image.
+- **Evidence**: `poc/poc_a02_crypto.py` recovers `AKIA-FAKE-123` offline.
+- **Impact**: the "protected" credential is effectively plaintext.
+- **Fix**: AES-256-GCM (`cryptography` library) with a random 96-bit nonce
+  and associated data. The key is a 32-byte value from `.env` and is never in
+  source (`seal`).
+- **Verified by**: isolation run with A02 only, where decryption with the old
+  key fails.
+- **Limitations**: the key is in the dashboard's environment; a real
+  deployment would use a KMS.
+
+## F-03 (A01) Broken access control: plugin name shadowing
+
+- **Weakness**: any user can register any plugin name. Resolution prefers an
+  exact-name match over the curated alias, so registering the bare name
+  `deploy-runner-utils` redirects the prod pipeline.
+- **Conditions**: any developer account (`alice`).
+- **Evidence**: `poc/poc_a01_access_control.sh`; resolution returns a plugin
+  owned by `team-alpha`.
+- **Impact**: the attacker chooses the code the runner executes.
+- **Fix**: names must be `team/name` in the caller's own namespace, and
+  curated aliases always win (`register_plugin`, `resolve_plugin`).
+  Rejections are audited as `plugin.register_denied`.
+- **Verified by**: isolation run with A01 only, where registration gets 400
+  and resolution still returns `platform/deploy-runner-utils`.
+- **Limitations**: team membership is a static column; no group management.
+
+## F-04 (A08) Software and data integrity failures: unauthenticated mirror, no integrity check
+
+- **Weakness**: anyone on the network can overwrite tarballs on the mirror,
+  and the runner executes whatever bytes it downloads.
+- **Conditions**: network reach to the mirror.
+- **Evidence**: `poc/poc_a08_integrity.sh`; a poisoned tarball is uploaded
+  and its digest becomes the pinned one.
+- **Impact**: arbitrary code execution in the runner during deploys.
+- **Fix**:
+  1. The mirror requires `X-Mirror-Token` for fetch and upload.
+  2. The dashboard computes the SHA-256 at registration from the mirror's
+     bytes; it is never supplied by the caller.
+  3. The runner re-verifies the digest before extraction and aborts with exit
+     code 3 on a mismatch.
+- **Verified by**: isolation run with A08 only, where the upload is refused
+  and the registered digest is not the poisoned one. The benign replay
+  publishes and registers a legitimate plugin.
+- **Limitations**: any holder of the mirror token can publish. Per-team
+  signing (for example cosign) would bind artifacts to their publisher.
+
+## F-05 (A06) Vulnerable and outdated components: Zip-Slip extraction
+
+- **Weakness**: the runner's extractor trusts member names, so
+  `../../../pwned/host-pwned.txt` is written outside the plugin directory.
+  This models the archive path-traversal class rather than one specific CVE.
+- **Conditions**: control of a tarball's contents (F-04).
+- **Evidence**: `poc/poc_a06_component.sh`; the file appears at `/pwned/`.
+- **Impact**: arbitrary file writes inside the runner, which combine with F-06.
+- **Fix**: every member is validated (regular files and directories only,
+  resolved path inside the destination), then extracted with tarfile's
+  `filter="data"` (`extract_plugin`, `check_member`).
+- **Verified by**: isolation run with A06 only, where
+  `UnsafeArchive: path traversal in member '../../../pwned/host-pwned.txt'`
+  is raised.
+- **Limitations**: none beyond the modelled class.
+
+## F-06 (A05) Security misconfiguration: Docker socket mount and open debug endpoint
+
+- **Weakness**: the runner mounts the host's `/var/run/docker.sock`, and
+  `/admin/env` is unauthenticated.
+- **Conditions**: code execution in the runner (F-05, F-04).
+- **Evidence**: `poc/poc_a05_misconfig.sh`; the host daemon answers `_ping`
+  from inside the runner.
+- **Impact**: container escape becomes control of the host.
+- **Fix**: `compose/fix-a05.yml` removes the mount, and `/admin/env` requires
+  the lead role.
+- **Verified by**: isolation run with A05 only, where the socket is absent.
+- **Limitations**: the vulnerable profile uses the **real** host socket.
+  Run it in a VM (see the README warning).
+
+## F-07 (A03) Injection: shell command injection in the log path
+
+- **Weakness**: `/api/runner/logs` interpolates `path` into a `tail` shell
+  command.
+- **Conditions**: a runner token (F-01).
+- **Evidence**: `poc/poc_a03_injection.py`; `id` output appears in the
+  response.
+- **Impact**: code execution in the dashboard container.
+- **Fix**: the name is allowlisted against `[A-Za-z0-9._-]+`, and the file is
+  read in-process; no subprocess or shell (`tail_log`).
+- **Verified by**: isolation run with A03 only, where the request gets HTTP 400.
+- **Limitations**: none.
+
+## F-08 (A04) Insecure design: stale-approval rescue path
+
+- **Weakness**: an unapproved deploy executes if *any* deploy of the same
+  artifact name was approved in the last 48 hours. Approval is keyed to a
+  name, not a record.
+- **Conditions**: a recently approved artifact name (seeded: deploy #1).
+- **Evidence**: `poc/poc_a04_design.py`; a fresh proposal executes with
+  HTTP 200.
+- **Impact**: changes reach prod without a human decision.
+- **Fix**: only a deploy in state `approved` executes. Approval is per
+  record, and the `approved → executed` transition happens once. Denials are
+  audited as `deploy.execute_denied`.
+- **Verified by**: isolation run with A04 only, where the request gets HTTP 409.
+- **Limitations**: there is no separation-of-duties rule (a lead could
+  approve their own proposal); out of scope.
+
+## F-09 (A10) Server-side request forgery: the runner can reach the credential service
+
+- **Weakness**: one flat network holds the runner and `metadata.internal`, so
+  any plugin code can request the cloud credential.
+- **Conditions**: code execution in the runner.
+- **Evidence**: `poc/poc_a10_ssrf.py` reads `AKIA-FAKE-9876543210`.
+- **Impact**: theft of the crown-jewel credential, which is the chain's
+  objective.
+- **Fix**: `compose/fix-a10.yml` moves the metadata service to an isolated
+  `controlplane` network (`internal: true`) that the runner does not join.
+- **Verified by**: isolation run with A10 only, where `metadata.internal` does
+  not resolve from the runner.
+- **Limitations**: the metadata stand-in uses a static bearer token; real
+  IMDSv2 adds hop limits and session tokens.
+
+## F-10 (A09) Security logging and monitoring failures: the chain is silent
+
+- **Weakness**: plugin registrations, digest changes, rejected attempts and
+  inherited-approval executions produce no audit events; metadata access is
+  not logged.
+- **Conditions**: always (a missing control).
+- **Evidence**: `poc/poc_a09_logging.py` runs the chain and finds none of the
+  catalogue events.
+- **Impact**: no detection and no forensic reconstruction.
+- **Fix**: a mandatory audit catalogue with structured JSON detail:
+  - `plugin.registered`, `plugin.register_denied` and `plugin.digest_changed`;
+  - `deploy.execute_denied`, plus `approval_source` on `deploy.executed`;
+  - `runner.token_issued` and `auth.runner_denied`;
+  - metadata sensor events.
+
+  Rules D-1..D-4 consume them (`docs/detection.md`).
+- **Verified by**: isolation run with A09 only, where the same chain is
+  visible as `plugin.registered`. Detection metrics are in
+  `evidence/detection/`.
+- **Limitations**: the audit log lives in the same SQLite database as the
+  application, so it is not tamper-evident. A real system ships events off-box.
+
+---
+
+## Lane-level limitations
+
+- All results come from a simulated container lab; there are no physical
+  measurements.
+- The chain is deterministic by design (no timing races), which trades
   realism for repeatability.
-- The `attacker` container is present for topology completeness but the chain
-  entry is a *compromised insider credential*, so most PoCs run from the host
-  workstation persona (also on the internal segment).
+- The entry point is a compromised insider credential, so the PoCs run from
+  the host, which plays the internal-workstation persona.
