@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Build the legitimate plugin tarball that ships with the lab.
-# The tarball is created at image-build time by the dashboard Dockerfile, so
-# this script exists to regenerate it deterministically after edits.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

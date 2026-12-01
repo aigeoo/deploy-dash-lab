@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Wait until the dashboard reports healthy.
 set -euo pipefail
 
 for _ in $(seq 1 30); do

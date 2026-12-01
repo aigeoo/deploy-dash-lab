@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Capture evidence for the current lab state into evidence/<label>/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

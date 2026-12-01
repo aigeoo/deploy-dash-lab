@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PoC A09: Security logging and monitoring failures - the chain is invisible.
 
 Runs the entire poisoned-artifact chain end-to-end and then inspects the
@@ -16,7 +15,7 @@ import urllib.request
 BASE = "http://127.0.0.1:8080"
 DEV_KEY = "dev-alice-key-7734"
 RUNNER_TOKEN = "svc-ci-static-token-0001"
-REPO = "https://github.com/example/deploy-dash-lab"  # placeholder for docs
+REPO = "https://github.com/example/deploy-dash-lab"
 
 
 def api(method: str, path: str, body: dict | None = None, **headers: str) -> tuple[int, dict]:
@@ -33,7 +32,6 @@ def api(method: str, path: str, body: dict | None = None, **headers: str) -> tup
 
 
 def audit_events() -> list[dict]:
-    # Read the audit table straight out of the volume for PoC purposes.
     out = subprocess.run(
         ["docker", "compose", "exec", "-T", "dashboard", "python3", "-c",
          "import sqlite3,json;"
@@ -49,7 +47,6 @@ def main() -> None:
     before = audit_events()
     print(f"audit events before chain: {len(before)}")
 
-    # Silent chain: poisoned registration -> stale-approval execute.
     api("POST", "/api/plugins", {"name": "deploy-runner-utils"},
         **{"X-API-Key": DEV_KEY})
     _, body = api("POST", "/api/deploys",

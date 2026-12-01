@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Benign replay: simulates one normal workday on the deploy dashboard.
-# Everything here must succeed on the vulnerable build AND the hardened build,
-# and (post-hardening) must not raise any detection alerts.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

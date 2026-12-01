@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """End-to-end smoke check: lab is up, healthy, and benign flow works.
 
 Run after `make lab-up` before touching any PoC. Exits non-zero on any
@@ -17,7 +16,7 @@ BASE = "http://127.0.0.1:8080"
 def check(label: str, fn) -> None:
     try:
         fn()
-    except Exception as exc:  # noqa: BLE001 - smoke check reports everything
+    except Exception as exc:
         print(f"FAIL {label}: {exc}")
         sys.exit(1)
     print(f"ok   {label}")

@@ -35,13 +35,8 @@ MIRROR_URL = os.environ.get("MIRROR_URL", "http://mirror:8081")
 SEED_PLUGIN_DIR = Path(os.environ.get("SEED_PLUGIN_DIR", "/srv/seed-plugin"))
 LOG_DIR = Path(os.environ.get("LOG_DIR", "/var/log/app"))
 
-# VULN(A07): the API token scheme is a static secret with no expiry and no
-# revocation list. The CI runner shares this exact token with any human who
-# copied it into a script.
 RUNNER_SERVICE_TOKEN = "svc-ci-static-token-0001"
 
-# VULN(A02): "secret" material is a hard-coded constant used for the ECB
-# demonstration below.
 ECB_KEY = b"deploydash-static-key!!"
 
 log = logging.getLogger("deploydash")
@@ -49,9 +44,6 @@ log = logging.getLogger("deploydash")
 app = Flask(__name__)
 
 
-# --------------------------------------------------------------------------
-# Persistence
-# --------------------------------------------------------------------------
 
 def db() -> sqlite3.Connection:
     conn = getattr(g, "_db", None)
@@ -109,7 +101,6 @@ def init_db() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.executescript(SCHEMA)
-    # Seed users (lab-only fake identities, documented in docs/threat-model.md).
     conn.execute(
         "INSERT OR IGNORE INTO users (id, username, api_key, role)"
         " VALUES (1, 'alice', 'dev-alice-key-7734', 'dev')"
@@ -123,7 +114,6 @@ def init_db() -> None:
         " VALUES (3, 'svc-ci', ?, 'svc')",
         (RUNNER_SERVICE_TOKEN,),
     )
-    # One historical prod deploy so the stale-approval flaw (A04) has material.
     conn.execute(
         "INSERT OR IGNORE INTO deploys (id, artifact, environment, status,"
         " proposed_by, approved_by, approved_at, created_at)"
@@ -133,7 +123,6 @@ def init_db() -> None:
     )
     conn.commit()
     conn.close()
-    # Seed the legitimate plugin into the mirror's shared store.
     import shutil
 
     plugin_store = Path(os.environ.get("PLUGIN_STORE", "/srv/plugins"))
@@ -142,8 +131,6 @@ def init_db() -> None:
     if not target.exists() and SEED_PLUGIN_DIR.exists():
         shutil.copy(SEED_PLUGIN_DIR / "deploy-runner-utils.tar.gz", target)
 
-    # Seed the registry record for the legitimate plugin so a fresh lab can
-    # resolve bare-name plugin references immediately.
     if target.exists():
         import hashlib
 
@@ -158,9 +145,6 @@ def init_db() -> None:
         conn.close()
 
 
-# --------------------------------------------------------------------------
-# Logging
-# --------------------------------------------------------------------------
 
 def configure_logging() -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -191,9 +175,6 @@ def audit(event_type: str, actor: str, detail: str) -> None:
     log.info("audit %s actor=%s %s", event_type, actor, detail)
 
 
-# --------------------------------------------------------------------------
-# Authentication
-# --------------------------------------------------------------------------
 
 def current_user() -> sqlite3.Row | None:
     """Resolve the caller from the X-API-Key header or the runner token."""
@@ -222,26 +203,16 @@ def require_role(role: str):
     return user, None
 
 
-# VULN(A02): TLS-terminating proxy is out of lab scope, so the token comparison
-# below is also the only integrity check on runner requests. It uses a plain
-# string comparison (timing side channel) and, more importantly, the token
-# itself is a shared static secret.
 def token_matches(presented: str) -> bool:
     return presented == RUNNER_SERVICE_TOKEN
 
 
-# --------------------------------------------------------------------------
-# Health and status
-# --------------------------------------------------------------------------
 
 @app.get("/healthz")
 def healthz() -> Response:
     return jsonify(status="ok")
 
 
-# --------------------------------------------------------------------------
-# Plugin registry (the poisoned-artifact entry point)
-# --------------------------------------------------------------------------
 
 @app.post("/api/plugins")
 def register_plugin():
@@ -267,7 +238,6 @@ def register_plugin():
     if not name or "/" in name:
         return jsonify(error="invalid plugin name"), 400
 
-    # VULN(A08): fetch over plain HTTP; integrity is whatever the mirror says.
     url = f"{MIRROR_URL}/fetch?path={mirror_path}"
     try:
         with urllib.request.urlopen(url, timeout=10) as resp:
@@ -291,9 +261,6 @@ def list_plugins():
     return jsonify(plugins=[dict(r) for r in rows])
 
 
-# --------------------------------------------------------------------------
-# Deploy workflow
-# --------------------------------------------------------------------------
 
 @app.post("/api/deploys")
 def propose_deploy():
@@ -359,10 +326,6 @@ def runner_execute():
     if row is None:
         return jsonify(error="not found"), 404
     if row["status"] != "approved":
-        # VULN(A04): stale-approval rescue path. The gate is "someone approved
-        # this artifact name within the last 24h" - including deploys that
-        # have since been executed. A fresh proposal inherits that approval
-        # with no new human decision.
         recent = db().execute(
             "SELECT * FROM deploys WHERE status IN ('approved', 'executed')"
             " AND artifact=? AND approved_at > ? LIMIT 1",
@@ -396,9 +359,6 @@ def list_deploys():
     return jsonify(deploys=[dict(r) for r in rows])
 
 
-# --------------------------------------------------------------------------
-# Build-log access (runner-side command injection surface)
-# --------------------------------------------------------------------------
 
 @app.get("/api/runner/logs")
 def runner_logs():
@@ -414,15 +374,11 @@ def runner_logs():
     if not token_matches(token):
         return jsonify(error="forbidden"), 403
     log_name = request.args.get("path", "build.log")
-    # VULN(A03): shell interpolation of user-controlled input.
     cmd = f"tail -n 50 /var/log/app/{log_name}"
     proc = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     return jsonify(log=proc.stdout[-20_000:])
 
 
-# --------------------------------------------------------------------------
-# Cloud credential store (the kill chain's final target)
-# --------------------------------------------------------------------------
 
 @app.get("/api/vault")
 def vault_read():
@@ -448,9 +404,6 @@ def vault_read():
     return jsonify(blob=(enc_a + enc_b).hex(), cipher="aes-128-ecb")
 
 
-# --------------------------------------------------------------------------
-# Plugin execution preview used by the build runner
-# --------------------------------------------------------------------------
 
 @app.post("/api/runner/prepare")
 def runner_prepare():
@@ -474,9 +427,6 @@ def runner_prepare():
         "SELECT name FROM plugins WHERE name=?", (artifact,)
     ).fetchone()
     if row is None:
-        # Resolve the default prod plugin by bare name (this is exactly the
-        # shadowing surface abused by the chain: a dev-registered plugin with
-        # the same bare name wins resolution).
         row = db().execute(
             "SELECT name FROM plugins WHERE name='deploy-runner-utils'"
         ).fetchone()
@@ -499,9 +449,6 @@ def runner_resolve(name: str):
     return jsonify(plugin=dict(row))
 
 
-# --------------------------------------------------------------------------
-# Admin utilities (misconfiguration demo)
-# --------------------------------------------------------------------------
 
 @app.get("/admin/env")
 def admin_env():
@@ -518,9 +465,6 @@ def admin_env():
     )
 
 
-# --------------------------------------------------------------------------
-# Entry point
-# --------------------------------------------------------------------------
 
 configure_logging()
 init_db()

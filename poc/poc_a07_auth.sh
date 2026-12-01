@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# PoC A07: Authentication failures - static shared runner token.
-# Shows that the CI token is (a) seeded in the repository, (b) accepted as a
-# valid runner credential and (c) never expires, so any leak is permanent.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

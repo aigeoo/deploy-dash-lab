@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PoC A10: Server-side request forgery - runner-side SSRF to metadata.
 
 A plugin running inside the runner can reach the internal cloud-metadata

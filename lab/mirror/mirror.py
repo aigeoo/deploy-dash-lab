@@ -26,7 +26,6 @@ def healthz():
 def fetch():
     rel = request.args.get("path", "")
     target = (PLUGIN_STORE / rel.lstrip("/")).resolve()
-    # Path confinement only; no integrity or authz on purpose (VULN A08).
     if not str(target).startswith(str(PLUGIN_STORE.resolve())):
         abort(400)
     if not target.is_file():

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PoC A04: Insecure design - stale-approval rescue path.
 
 The /api/runner/execute endpoint adopts any approval of the *same artifact
@@ -32,8 +31,6 @@ def api(method: str, path: str, body: dict | None = None, **headers: str) -> tup
 
 
 def main() -> None:
-    # Propose a deploy whose artifact collides with the historically approved
-    # artifact name. Note: no approval step is performed by anyone.
     status, body = api(
         "POST", "/api/deploys",
         {"artifact": "payments-service:1.4.2", "environment": "prod"},

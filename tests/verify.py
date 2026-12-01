@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Verification harness.
 
 Runs the benign replay plus every PoC and asserts the outcomes expected for
@@ -67,7 +66,6 @@ def main() -> int:
             failures += 1
             print(out)
         elif args.profile == "hardened":
-            # On the hardened build a blocked PoC is expected; show evidence.
             print(f"       evidence: {out.strip().splitlines()[-1] if out.strip() else '(no output)'}")
 
     if failures:

@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# PoC A08: Software/data integrity failures - unsigned tarball over HTTP.
-# Registers a plugin whose tarball is swapped on the mirror between fetch and
-# execute; the runner downloads and extracts it with no digest check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
