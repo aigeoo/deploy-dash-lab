@@ -1,0 +1,88 @@
+# Deploy-dash security lab topology.
+#
+# Networks model the trust boundaries documented in docs/threat-model.md:
+#   edge     - internet-facing segment. Only the dashboard is exposed, bound to
+#              127.0.0.1:8080 on the lab host. `attacker` simulates an external
+#              host that can receive outbound callbacks.
+#   internal - flat production LAN segment shared by the dashboard, build
+#              runner, artifact mirror and the cloud-metadata stand-in. The
+#              flat layout is itself representative of a common real-world
+#              weakness and is called out in docs/findings.md (F-11 note).
+name: deploy-dash-lab
+
+services:
+  dashboard:
+    build: ./lab/dashboard
+    init: true
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DASHBOARD_DB: /var/lib/dashboard/app.db
+      MIRROR_URL: http://mirror:8081
+      LOG_DIR: /var/log/app
+      SEED_PLUGIN_DIR: /srv/seed-plugin
+    volumes:
+      - dashboard-db:/var/lib/dashboard
+      - shared-logs:/var/log/app
+    networks: [edge, internal]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  runner:
+    build: ./lab/runner
+    init: true
+    environment:
+      DASHBOARD_URL: http://dashboard:8080
+      MIRROR_URL: http://mirror:8081
+      # VULN(A07): static, non-expiring CI service token, seeded in the repo
+      # (lab/runner/seeds.env) and shared by every script that talks to the API.
+      RUNNER_SERVICE_TOKEN: svc-ci-static-token-0001
+    volumes:
+      - shared-logs:/var/log/app
+      # VULN(A05): the Docker socket is mounted into the runner "for nested
+      # build containers". Any code execution in the runner therefore controls
+      # the host Docker daemon.
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      dashboard:
+        condition: service_healthy
+      mirror:
+        condition: service_started
+    networks: [internal]
+
+  mirror:
+    build: ./lab/mirror
+    init: true
+    # The lab host models a workstation on the internal segment, so PoCs that
+    # act as a malicious developer reach the mirror via localhost:8081.
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - plugin-store:/srv/plugins
+    networks: [internal]
+
+  metadata:
+    build: ./lab/metadata
+    init: true
+    networks:
+      internal:
+        aliases:
+          - metadata.internal
+
+  attacker:
+    image: python:3.12-slim
+    command: ["sleep", "infinity"]
+    init: true
+    networks: [edge]
+
+networks:
+  edge:
+  internal:
+
+volumes:
+  dashboard-db:
+  shared-logs:
+  plugin-store:
