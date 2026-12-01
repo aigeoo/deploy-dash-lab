@@ -1,106 +1,119 @@
-#!/usr/bin/env python3
-"""End-to-end detection metrics: precision and recall for rules D-1..D-4.
+"""Measure detection rules D-1..D-4 against labelled benign and attack activity.
 
-Runs the benign replay N times (with randomized benign plugin registrations)
-against a fresh lab, then runs the attack chain M times, and reports measured
-counts per rule. Replaces the earlier purely qualitative FP/FN analysis.
+The lab is started detection-only (LAB_FIXES=A09): audit logging on, every
+preventive fix off. Attacks therefore really happen, and each rule is measured
+on its own merit rather than credited for what prevention already stopped.
 
-Usage: python3 scripts/detection_metrics.py [--benign 100] [--attack 10]
+Phase 1 (benign): N iterations of the legitimate workflows from
+benign/replay.py, including a real runner deploy and a platform-team plugin
+update. Any alert raised here is a false positive.
+
+Phase 2 (attack): M rounds of the existing PoCs for the steps the rules target.
+Each attack is labelled with the rules expected to fire; a missing expected
+alert is a false negative.
+
+Usage:
+    python3 -m scripts.detection_metrics [--benign 20] [--rounds 5] [--json PATH]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import random
 import subprocess
 import sys
-import time
-import urllib.request
+from pathlib import Path
 
-BASE = "http://127.0.0.1:8080"
-MIRROR = "http://127.0.0.1:8081"
-DEV_KEY = "dev-alice-key-7734"
-LEAD_KEY = "lead-bob-key-9121"
-RUNNER_TOKEN = "svc-ci-static-token-0001"
+from benign import replay
+from labkit import lab
+from labkit.client import REPO
+from scripts.detect import RULES, current_alerts
 
-
-def api(method: str, url: str, body: dict | None = None, **headers: str) -> tuple[int, dict]:
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Content-Type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return resp.status, json.load(resp)
-    except urllib.error.HTTPError as exc:
-        return exc.code, json.load(exc)
-
-
-def benign_iteration(i: int) -> None:
-    _, body = api("POST", f"{BASE}/api/deploys",
-                  {"artifact": f"service-{i}:1.0.{i}", "environment": "staging"},
-                  **{"X-API-Key": DEV_KEY})
-    deploy_id = body["deploy_id"]
-    api("POST", f"{BASE}/api/deploys/{deploy_id}/approve", {},
-        **{"X-API-Key": LEAD_KEY})
-    api("POST", f"{BASE}/api/runner/execute", {"deploy_id": deploy_id},
-        **{"X-Runner-Token": RUNNER_TOKEN})
-    api("GET", f"{BASE}/api/runner/logs?path=app.log",
-        **{"X-Runner-Token": RUNNER_TOKEN})
+# PoC script -> rules that should fire when it runs.
+ATTACKS: dict[str, set[str]] = {
+    "poc/poc_a01_access_control.sh": {"D-1"},
+    "poc/poc_a08_integrity.sh": {"D-1", "D-2"},
+    "poc/poc_a04_design.py": {"D-3"},
+    "poc/poc_a10_ssrf.py": {"D-4"},
+}
+BENIGN_STEPS = (
+    replay.step_deploy_end_to_end,
+    replay.step_tail_build_log,
+    replay.step_read_vault,
+    replay.step_publish_team_plugin,
+)
 
 
-def attack_iteration(i: int) -> None:
-    api("POST", f"{BASE}/api/plugins", {"name": "deploy-runner-utils"},
-        **{"X-API-Key": DEV_KEY})
-    _, body = api("POST", f"{BASE}/api/deploys",
-                  {"artifact": "payments-service:1.4.2", "environment": "prod"},
-                  **{"X-API-Key": DEV_KEY})
-    api("POST", f"{BASE}/api/runner/execute", {"deploy_id": body["deploy_id"]},
-        **{"X-Runner-Token": RUNNER_TOKEN})
+def new_alert_rules(seen: set[str]) -> list[str]:
+    """Rules of alerts not seen before; records them as seen."""
+    fresh = [alert for alert in current_alerts() if alert.key not in seen]
+    seen.update(alert.key for alert in fresh)
+    return [alert.rule for alert in fresh]
 
 
-def counts() -> dict:
-    out = subprocess.run(["python3", "scripts/detect.py", "--json"],
-                         capture_output=True, text=True, check=True)
-    return json.loads(out.stdout)["alerts"]
+def run_poc(path: str) -> None:
+    interpreter = "bash" if path.endswith(".sh") else "python3"
+    subprocess.run([interpreter, path], cwd=REPO, capture_output=True, check=False, timeout=300)
+
+
+def measure(benign_iterations: int, rounds: int) -> dict:
+    lab.up("A09")
+    seen: set[str] = set()
+    new_alert_rules(seen)  # baseline: seed activity is not scored
+
+    stats = {rule: {"tp": 0, "fn": 0, "fp": 0} for rule in RULES}
+    benign_alerts: list[list[str]] = []
+    for _ in range(benign_iterations):
+        for step in BENIGN_STEPS:
+            step()
+        fired = new_alert_rules(seen)
+        benign_alerts.append(fired)
+        for rule in set(fired):
+            stats[rule]["fp"] += 1
+
+    for _ in range(rounds):
+        for poc, expected in ATTACKS.items():
+            run_poc(poc)
+            fired = set(new_alert_rules(seen))
+            for rule in expected:
+                stats[rule]["tp" if rule in fired else "fn"] += 1
+
+    for counts in stats.values():
+        tp, fn, fp = counts["tp"], counts["fn"], counts["fp"]
+        counts["recall"] = round(tp / (tp + fn), 3) if tp + fn else None
+        counts["precision"] = round(tp / (tp + fp), 3) if tp + fp else None
+    return {
+        "profile": "detection-only (LAB_FIXES=A09)",
+        "benign_iterations": benign_iterations,
+        "attack_rounds": rounds,
+        "attacks": {poc: sorted(rules) for poc, rules in ATTACKS.items()},
+        "rules": stats,
+        "benign_alert_rules": benign_alerts,
+    }
+
+
+def print_table(result: dict) -> None:
+    print(f"\n{result['benign_iterations']} benign iterations, "
+          f"{result['attack_rounds']} attack rounds ({len(ATTACKS)} attacks each)\n")
+    print(f"{'rule':<5} {'TP':>4} {'FN':>4} {'FP':>4} {'recall':>7} {'precision':>9}  description")
+    for rule, s in result["rules"].items():
+        recall = "-" if s["recall"] is None else f"{s['recall']:.2f}"
+        precision = "-" if s["precision"] is None else f"{s['precision']:.2f}"
+        print(f"{rule:<5} {s['tp']:>4} {s['fn']:>4} {s['fp']:>4} {recall:>7} {precision:>9}  {RULES[rule]}")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--benign", type=int, default=100)
-    parser.add_argument("--attack", type=int, default=10)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--benign", type=int, default=20)
+    parser.add_argument("--rounds", type=int, default=5)
+    parser.add_argument("--json", type=Path)
     args = parser.parse_args()
 
-    benign_tp = {k: 0 for k in counts()}
-    for i in range(args.benign):
-        benign_iteration(i)
-        c = counts()
-        for k, v in c.items():
-            benign_tp[k] = max(benign_tp[k], v)
-        # reset state between iterations keeps FP measurement per-iteration
-        if any(benign_tp.values()):
-            break
-
-    attack_tp = {k: 0 for k in counts()}
-    for i in range(args.attack):
-        attack_iteration(i)
-        c = counts()
-        for k, v in c.items():
-            attack_tp[k] += 1 if v > (attack_tp[k] if i == 0 else attack_tp[k]) else 0
-        attack_tp = {k: max(attack_tp[k], v and 1 or 0) for k, v in c.items()}
-
-    print(json.dumps({
-        "benign_runs": args.benign,
-        "attack_runs": args.attack,
-        "alerts_during_benign": benign_tp,
-        "alerts_during_attack": attack_tp,
-        "false_positive_rate": {
-            k: f"{v}/{args.benign}" for k, v in benign_tp.items()
-        },
-        "recall": {
-            k: f"{v}/{args.attack}" for k, v in attack_tp.items()
-        },
-    }, indent=2))
+    result = measure(args.benign, args.rounds)
+    print_table(result)
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(result, indent=2) + "\n")
     return 0
 
 

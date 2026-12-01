@@ -1,73 +1,116 @@
-"""Detection engine.
+"""Detection engine for rules D-1..D-4 (specified in docs/detection.md).
 
-Reads the dashboard audit log and evaluates the rules defined in
-docs/detection.md (D-1..D-4). Used by scripts/demo.sh and CI to produce real
-alert counts for the false-positive / false-negative analysis.
+Inputs are the dashboard audit log and the metadata service's sensor events.
+Both only carry the needed signal once the F-10 (A09) fix is active; on the
+vulnerable build every rule is blind, which is the detection gap.
 
 Usage:
-    python3 scripts/detect.py                # human-readable output
-    python3 scripts/detect.py --json         # machine-readable summary
+    python3 -m scripts.detect          # human-readable alerts
+    python3 -m scripts.detect --json   # machine-readable alerts
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
-import sqlite3
-import subprocess
+import sys
+from collections import Counter
+from dataclasses import asdict, dataclass
 
-DB = "/var/lib/dashboard/app.db"
-DIGEST_RE = re.compile(r"plugin\.digest_changed")
-STALE_APPROVAL_DEPLOYS = re.compile(r"deploy\.executed")
+from labkit.client import audit_events, metadata_events
 
-
-def audit_events() -> list[dict]:
-    out = subprocess.run(
-        ["docker", "compose", "exec", "-T", "dashboard", "python3", "-c",
-         "import sqlite3,json;"
-         "c=sqlite3.connect('/var/lib/dashboard/app.db');"
-         "c.row_factory=sqlite3.Row;"
-         "rows=c.execute('select * from audit_log order by id').fetchall();"
-         "print(json.dumps([dict(r) for r in rows]))"],
-        capture_output=True, text=True, check=True,
-    )
-    return json.loads(out.stdout)
+RULES = {
+    "D-1": "prod plugin name registered (or attempted) by a non-owning team",
+    "D-2": "plugin digest changed",
+    "D-3": "deploy executed or attempted without a direct approval",
+    "D-4": "cloud-credential request to the metadata service",
+}
+# Prod pipeline dependencies and the team that owns each (bare name -> team).
+PROD_DEPENDENCIES = {"deploy-runner-utils": "platform"}
+REGISTRATION_EVENTS = {"plugin.registered", "plugin.register_denied"}
 
 
-def evaluate(events: list[dict]) -> dict:
-    types = [e["event_type"] for e in events]
-    alerts = {
-        "D-1_plugin_shadowing": 0,
-        "D-2_digest_changed": types.count("plugin.digest_changed"),
-        "D-3_stale_approval": types.count("deploy.execute_denied"),
-        "D-4_metadata_access": 0,
-    }
-    registrations = [e for e in events if e["event_type"] == "plugin.registered"]
-    for e in registrations:
-        detail = e["detail"]
-        if detail.startswith("deploy-runner-utils ") and e["actor"] not in ("seed", "bob"):
-            alerts["D-1_plugin_shadowing"] += 1
+@dataclass(frozen=True)
+class Alert:
+    rule: str
+    key: str
+    summary: str
+
+
+def d1_shadowing(event: dict) -> str | None:
+    if event["event_type"] not in REGISTRATION_EVENTS:
+        return None
+    detail = event["detail"]
+    owner = PROD_DEPENDENCIES.get(detail["name"].rsplit("/", 1)[-1])
+    if owner is not None and detail["team"] != owner:
+        return f"{event['actor']} ({detail['team']}) -> {detail['name']} [{event['event_type']}]"
+    return None
+
+
+def is_owner_release(detail: dict) -> bool:
+    """A team updating a plugin in its own namespace that it already owned."""
+    namespace = detail["name"].split("/", 1)[0] if "/" in detail["name"] else None
+    return namespace == detail["team"] == detail["previous_owner"]
+
+
+def d2_digest_changed(event: dict) -> str | None:
+    # Tuned after measurement: owner releases were 100% of D-2 false positives
+    # (docs/detection.md, "D-2 tuning"). Residual risk: a compromised owner account.
+    if event["event_type"] != "plugin.digest_changed" or is_owner_release(event["detail"]):
+        return None
+    detail = event["detail"]
+    return f"{detail['name']} {detail['old_sha256'][:12]} -> {detail['new_sha256'][:12]} by {event['actor']}"
+
+
+def d3_unapproved_execution(event: dict) -> str | None:
+    detail = event["detail"]
+    if event["event_type"] == "deploy.execute_denied":
+        return f"deploy {detail['deploy_id']} execution refused (status {detail['status']})"
+    source = detail.get("approval_source")
+    if event["event_type"] == "deploy.executed" and source not in (None, "direct"):
+        return f"deploy {detail['deploy_id']} executed under {source}"
+    return None
+
+
+AUDIT_RULES = (("D-1", d1_shadowing), ("D-2", d2_digest_changed), ("D-3", d3_unapproved_execution))
+
+
+def evaluate(audit: list[dict], sensor: list[dict]) -> list[Alert]:
+    alerts = [
+        Alert(rule, f"audit:{event['id']}", summary)
+        for event in audit
+        for rule, check in AUDIT_RULES
+        if (summary := check(event))
+    ]
+    alerts += [
+        Alert("D-4", f"metadata:{n}", f"{e['path']} from {e['client']} (authorized={e['authorized']})")
+        for n, e in enumerate(sensor)
+        if e.get("event") == "metadata.credentials_request"
+    ]
     return alerts
 
 
+def current_alerts() -> list[Alert]:
+    return evaluate(audit_events(), metadata_events())
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    events = audit_events()
-    alerts = evaluate(events)
-
+    alerts = current_alerts()
+    counts = Counter(alert.rule for alert in alerts)
     if args.json:
-        print(json.dumps({"alerts": alerts, "events": len(events)}))
-    else:
-        print(f"audit events read: {len(events)}")
-        for rule, count in alerts.items():
-            state = "ALERT" if count else "silent"
-            print(f"  {rule}: {count} [{state}]")
+        print(json.dumps({"counts": {r: counts[r] for r in RULES},
+                          "alerts": [asdict(a) for a in alerts]}, indent=2))
+        return 0
+    for rule, description in RULES.items():
+        print(f"{rule} {description}: {counts[rule]} alert(s)")
+    for alert in alerts:
+        print(f"  ALERT {alert.rule} {alert.summary}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
