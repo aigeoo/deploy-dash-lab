@@ -1,0 +1,12 @@
+== PoC A01: dev account registers prod plugin name ==
+<!doctype html>
+<html lang=en>
+<title>403 Forbidden</title>
+<h1>Forbidden</h1>
+<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
+
+{"error":"plugin names must be namespaced as team/name"}
+
+== PoC A01: what the runner would now execute for a prod deploy ==
+{"error":"forbidden"}
+PoC A01: shadowing blocked

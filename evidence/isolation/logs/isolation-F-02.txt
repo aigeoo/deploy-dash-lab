@@ -1,0 +1,10 @@
+ciphertext: 9addaae43c1d8e63c9c5c7ff64c0ba945e42df234a01a4fd89c737fdc6b3500dbd2e6e9202a80c00dd
+distinct 8-byte blocks: 6/6 (ECB leaks equality)
+decrypted credential: "��ڈSd�\x02����\x0b���:'�O%x����G���4l�K\x1e�m�ha�"
+Traceback (most recent call last):
+  File "./poc/poc_a02_crypto.py", line 34, in <module>
+    main()
+  File "./poc/poc_a02_crypto.py", line 29, in main
+    assert b"AKIA-FAKE" in plain, "credential not recovered - PoC failed"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: credential not recovered - PoC failed

@@ -1,0 +1,10 @@
+== PoC A06: build traversal tarball ==
+{"bytes":153,"stored":"deploy-runner-utils.tar.gz"}
+
+== PoC A06: runner downloads and extracts (traversal triggers here) ==
+[runner] downloaded 153 bytes from deploy-runner-utils.tar.gz
+[runner] extracted 1 members into /tmp/plugins/deploy-runner-utils
+members written: ['../../../pwned/host-pwned.txt']
+PoC A06: file written outside plugin dir: /pwned/host-pwned.txt
+
+PoC A06: Zip-Slip escape from plugin sandbox: SUCCESS

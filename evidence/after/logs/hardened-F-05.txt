@@ -1,0 +1,14 @@
+== PoC A06: build traversal tarball ==
+<!doctype html>
+<html lang=en>
+<title>403 Forbidden</title>
+<h1>Forbidden</h1>
+<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
+
+== PoC A06: runner downloads and extracts (traversal triggers here) ==
+[runner] downloaded 219 bytes from deploy-runner-utils.tar.gz
+[runner] extracted 2 members into /tmp/plugins/deploy-runner-utils
+members written: ['deploy-runner-utils', 'deploy-runner-utils/hook.sh']
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+AssertionError: traversal did not escape - PoC failed

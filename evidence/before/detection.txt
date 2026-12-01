@@ -1,0 +1,4 @@
+D-1 prod plugin name registered (or attempted) by a non-owning team: 0 alert(s)
+D-2 plugin digest changed: 0 alert(s)
+D-3 deploy executed or attempted without a direct approval: 0 alert(s)
+D-4 cloud-credential request to the metadata service: 0 alert(s)

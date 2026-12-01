@@ -1,0 +1,72 @@
+{
+  "profile": "detection-only (LAB_FIXES=A09)",
+  "benign_iterations": 20,
+  "attack_rounds": 5,
+  "attacks": {
+    "poc/poc_a01_access_control.sh": [
+      "D-1"
+    ],
+    "poc/poc_a08_integrity.sh": [
+      "D-1",
+      "D-2"
+    ],
+    "poc/poc_a04_design.py": [
+      "D-3"
+    ],
+    "poc/poc_a10_ssrf.py": [
+      "D-4"
+    ]
+  },
+  "rules": {
+    "D-1": {
+      "tp": 10,
+      "fn": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "D-2": {
+      "tp": 5,
+      "fn": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "D-3": {
+      "tp": 5,
+      "fn": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "D-4": {
+      "tp": 5,
+      "fn": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  },
+  "benign_alert_rules": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

@@ -1,0 +1,10 @@
+== PoC A08: push poisoned tarball to mirror over plain HTTP ==
+<!doctype html>
+<html lang=en>
+<title>403 Forbidden</title>
+<h1>Forbidden</h1>
+<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
+
+== PoC A08: register and confirm the poisoned digest is now canonical ==
+{"registered":"deploy-runner-utils","sha256":"e68f1b264af468ea187a6738de7d83c56af4c2470aca705bba9afffab17cdc59"}
+PoC A08: poisoned tarball not registered (blocked)

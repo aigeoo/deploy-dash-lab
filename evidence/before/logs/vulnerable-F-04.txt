@@ -1,0 +1,6 @@
+== PoC A08: push poisoned tarball to mirror over plain HTTP ==
+{"bytes":226,"stored":"deploy-runner-utils.tar.gz"}
+
+== PoC A08: register and confirm the poisoned digest is now canonical ==
+{"registered":"deploy-runner-utils","sha256":"5bbca84ecba8099f93f863bf2d6c9422f02e86eb370c63ceb3fc8d9f05dda2b1"}
+PoC A08: poisoned tarball accepted and its digest pinned: SUCCESS

@@ -1,0 +1,2 @@
+== PoC A05: Docker socket visible from the runner container ==
+ls: cannot access '/var/run/docker.sock': No such file or directory

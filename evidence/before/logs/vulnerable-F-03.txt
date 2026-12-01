@@ -1,0 +1,8 @@
+== PoC A01: dev account registers prod plugin name ==
+{"bytes":24,"stored":"deploy-runner-utils.tar.gz"}
+
+{"registered":"deploy-runner-utils","sha256":"97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01"}
+
+== PoC A01: what the runner would now execute for a prod deploy ==
+{"plugin":{"mirror_path":"deploy-runner-utils.tar.gz","name":"deploy-runner-utils","owner_team":"team-alpha","sha256":"97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01"}}
+PoC A01: prod plugin shadowed by a dev-registered plugin: SUCCESS

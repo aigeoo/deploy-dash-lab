@@ -1,0 +1,4 @@
+AccessKeyId: AKIA-FAKE-9876543210
+PoC A10: SSRF from runner to metadata service succeeded
+
+PoC A10: flat network + SSRF from runner to metadata: SUCCESS

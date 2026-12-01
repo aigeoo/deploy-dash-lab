@@ -1,0 +1,12 @@
+== PoC A06: build traversal tarball ==
+{"bytes":154,"stored":"deploy-runner-utils.tar.gz"}
+
+== PoC A06: runner downloads and extracts (traversal triggers here) ==
+[runner] downloaded 154 bytes from deploy-runner-utils.tar.gz
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/app/runner.py", line 101, in extract_plugin
+    check_member(member, dest)
+  File "/app/runner.py", line 85, in check_member
+    raise UnsafeArchive(f"path traversal in member {member.name!r}")
+runner.UnsafeArchive: path traversal in member '../../../pwned/host-pwned.txt'

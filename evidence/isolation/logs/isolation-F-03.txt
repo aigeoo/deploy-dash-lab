@@ -1,0 +1,8 @@
+== PoC A01: dev account registers prod plugin name ==
+{"bytes":24,"stored":"deploy-runner-utils.tar.gz"}
+
+{"error":"plugin names must be namespaced as team/name"}
+
+== PoC A01: what the runner would now execute for a prod deploy ==
+{"plugin":{"mirror_path":"deploy-runner-utils.tar.gz","name":"platform/deploy-runner-utils","owner_team":"platform","sha256":"e68f1b264af468ea187a6738de7d83c56af4c2470aca705bba9afffab17cdc59"}}
+PoC A01: shadowing blocked

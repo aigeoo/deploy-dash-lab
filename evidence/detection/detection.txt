@@ -1,0 +1,33 @@
+D-1 prod plugin name registered (or attempted) by a non-owning team: 10 alert(s)
+D-2 plugin digest changed: 9 alert(s)
+D-3 deploy executed or attempted without a direct approval: 5 alert(s)
+D-4 cloud-credential request to the metadata service: 5 alert(s)
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 97fe295b3e0e -> 68f15171d1da by alice
+  ALERT D-3 deploy 22 executed under inherited:1
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 68f15171d1da -> 97fe295b3e0e by alice
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 97fe295b3e0e -> 1a88fa23301d by alice
+  ALERT D-3 deploy 23 executed under inherited:1
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 1a88fa23301d -> 97fe295b3e0e by alice
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 97fe295b3e0e -> 2fda87921289 by alice
+  ALERT D-3 deploy 24 executed under inherited:1
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 2fda87921289 -> 97fe295b3e0e by alice
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 97fe295b3e0e -> b7ed2eb47d17 by alice
+  ALERT D-3 deploy 25 executed under inherited:1
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils b7ed2eb47d17 -> 97fe295b3e0e by alice
+  ALERT D-1 alice (team-alpha) -> deploy-runner-utils [plugin.registered]
+  ALERT D-2 deploy-runner-utils 97fe295b3e0e -> 168744d599a4 by alice
+  ALERT D-3 deploy 26 executed under inherited:1
+  ALERT D-4 /latest/meta-data/iam/security-credentials/deploy-runner-role from 172.19.0.5 (authorized=True)
+  ALERT D-4 /latest/meta-data/iam/security-credentials/deploy-runner-role from 172.19.0.5 (authorized=True)
+  ALERT D-4 /latest/meta-data/iam/security-credentials/deploy-runner-role from 172.19.0.5 (authorized=True)
+  ALERT D-4 /latest/meta-data/iam/security-credentials/deploy-runner-role from 172.19.0.5 (authorized=True)
+  ALERT D-4 /latest/meta-data/iam/security-credentials/deploy-runner-role from 172.19.0.5 (authorized=True)

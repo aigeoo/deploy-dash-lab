@@ -1,0 +1,349 @@
+[2026-12-01 20:19:02 +0000] [7] [INFO] Starting gunicorn 23.0.0
+[2026-12-01 20:19:02 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
+[2026-12-01 20:19:02 +0000] [7] [INFO] Using worker: sync
+[2026-12-01 20:19:02 +0000] [8] [INFO] Booting worker with pid: 8
+[2026-12-01 20:19:02 +0000] [9] [INFO] Booting worker with pid: 9
+127.0.0.1 - - [01/Dec/2026:20:19:05 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:06 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+2026-12-01 20:19:06,909 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
+172.19.0.1 - - [01/Dec/2026:20:19:06 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:06,912 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
+172.19.0.1 - - [01/Dec/2026:20:19:06 +0000] "POST /api/deploys/2/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,231 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 2}
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/deploys/2 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 435 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,273 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "149f6253f242785c67f192ae0922268caa8d5911c58a9c2be65fa58c86ce4b77", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,452 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 3}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,456 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 3}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/deploys/3/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,604 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 3}
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/deploys/3 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 1080 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,629 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "301490f5006ccb100ed4c2ae60ebfdd85a42e23dae00adc9d7ea28306a2e5cf5", "team": "platform"}
+2026-12-01 20:19:07,629 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "301490f5006ccb100ed4c2ae60ebfdd85a42e23dae00adc9d7ea28306a2e5cf5", "old_sha256": "149f6253f242785c67f192ae0922268caa8d5911c58a9c2be65fa58c86ce4b77", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,818 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 4}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,822 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 4}
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "POST /api/deploys/4/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:07,979 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 4}
+172.19.0.5 - - [01/Dec/2026:20:19:07 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/deploys/4 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:07 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 2074 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,016 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "a500d1bfb1000ca1f0d1846c268b15ac7c7c1d259abac85633b2a087470052d4", "team": "platform"}
+2026-12-01 20:19:08,016 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "a500d1bfb1000ca1f0d1846c268b15ac7c7c1d259abac85633b2a087470052d4", "old_sha256": "301490f5006ccb100ed4c2ae60ebfdd85a42e23dae00adc9d7ea28306a2e5cf5", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,210 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 5}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,214 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 5}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys/5/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:08 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,357 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 5}
+172.19.0.5 - - [01/Dec/2026:20:19:08 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/deploys/5 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 3068 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,382 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "ecce41bc4a430d448f4f06554eae7789f15bc8539e40cc2c1bcf0d7a8d6d5e4d", "team": "platform"}
+2026-12-01 20:19:08,383 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "ecce41bc4a430d448f4f06554eae7789f15bc8539e40cc2c1bcf0d7a8d6d5e4d", "old_sha256": "a500d1bfb1000ca1f0d1846c268b15ac7c7c1d259abac85633b2a087470052d4", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,577 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 6}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,581 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 6}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys/6/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+127.0.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:08 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,744 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 6}
+172.19.0.5 - - [01/Dec/2026:20:19:08 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/deploys/6 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 4062 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,768 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "52a076b646498a04c04818c7d9267ef53b34a27d1996c098c94cac516343bd09", "team": "platform"}
+2026-12-01 20:19:08,768 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "52a076b646498a04c04818c7d9267ef53b34a27d1996c098c94cac516343bd09", "old_sha256": "ecce41bc4a430d448f4f06554eae7789f15bc8539e40cc2c1bcf0d7a8d6d5e4d", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,952 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 7}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:08,955 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 7}
+172.19.0.1 - - [01/Dec/2026:20:19:08 +0000] "POST /api/deploys/7/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,107 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 7}
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/deploys/7 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 5056 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,132 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "16634a2c102dff1c1ff1bc204936abe664ba949d95604a939ca5c76407176ed2", "team": "platform"}
+2026-12-01 20:19:09,132 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "16634a2c102dff1c1ff1bc204936abe664ba949d95604a939ca5c76407176ed2", "old_sha256": "52a076b646498a04c04818c7d9267ef53b34a27d1996c098c94cac516343bd09", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,318 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 8}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,322 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 8}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/deploys/8/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,477 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 8}
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/deploys/8 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 6050 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,502 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "bc646f3569230bbeb8580125af3b9a18a453171b438867cc6e070ade5e830799", "team": "platform"}
+2026-12-01 20:19:09,502 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "bc646f3569230bbeb8580125af3b9a18a453171b438867cc6e070ade5e830799", "old_sha256": "16634a2c102dff1c1ff1bc204936abe664ba949d95604a939ca5c76407176ed2", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,687 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 9}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,690 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 9}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/deploys/9/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,858 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 9}
+172.19.0.5 - - [01/Dec/2026:20:19:09 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/deploys/9 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 7044 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:09,882 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "ff915a4ff679046c313f396d111dcd8c382195c6a7343065fd6ca8093e58d2ce", "team": "platform"}
+2026-12-01 20:19:09,883 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "ff915a4ff679046c313f396d111dcd8c382195c6a7343065fd6ca8093e58d2ce", "old_sha256": "bc646f3569230bbeb8580125af3b9a18a453171b438867cc6e070ade5e830799", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:09 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,062 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 10}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,065 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 10}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys/10/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,213 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 10}
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/deploys/10 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 8041 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,237 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "2d7afd5683d50fcea86ac35c7be01b8a52150f1e4508924e746433a6aa191bef", "team": "platform"}
+2026-12-01 20:19:10,238 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "2d7afd5683d50fcea86ac35c7be01b8a52150f1e4508924e746433a6aa191bef", "old_sha256": "ff915a4ff679046c313f396d111dcd8c382195c6a7343065fd6ca8093e58d2ce", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,423 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 11}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,427 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 11}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys/11/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,576 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 11}
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/deploys/11 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9038 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,600 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "41310b2711109c7e1cf77b81300dedf37d13e71bb8c65b8dc6eb20ba6e3dbabd", "team": "platform"}
+2026-12-01 20:19:10,601 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "41310b2711109c7e1cf77b81300dedf37d13e71bb8c65b8dc6eb20ba6e3dbabd", "old_sha256": "2d7afd5683d50fcea86ac35c7be01b8a52150f1e4508924e746433a6aa191bef", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,787 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 12}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,790 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 12}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/deploys/12/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,937 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 12}
+172.19.0.5 - - [01/Dec/2026:20:19:10 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/deploys/12 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9807 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:10,961 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "a9ea9559ad47914d3e8bc6b53852e6a1c8161b7ad0e6a0b9ff80e08934329394", "team": "platform"}
+2026-12-01 20:19:10,961 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "a9ea9559ad47914d3e8bc6b53852e6a1c8161b7ad0e6a0b9ff80e08934329394", "old_sha256": "41310b2711109c7e1cf77b81300dedf37d13e71bb8c65b8dc6eb20ba6e3dbabd", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:10 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,146 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 13}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,150 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 13}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys/13/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:11 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,296 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 13}
+172.19.0.5 - - [01/Dec/2026:20:19:11 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/deploys/13 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9963 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,320 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "2fe10fabcbc9ca8df8daa0e0a31c5a326349aae4b6f8c7d74ce7658d54d005aa", "team": "platform"}
+2026-12-01 20:19:11,321 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "2fe10fabcbc9ca8df8daa0e0a31c5a326349aae4b6f8c7d74ce7658d54d005aa", "old_sha256": "a9ea9559ad47914d3e8bc6b53852e6a1c8161b7ad0e6a0b9ff80e08934329394", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,506 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 14}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,509 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 14}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys/14/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:11 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,658 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 14}
+172.19.0.5 - - [01/Dec/2026:20:19:11 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/deploys/14 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9966 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,683 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "d18151c38c75fc70b9c7996a36ddb98b99ceed997f4b82119973ba6a422bff47", "team": "platform"}
+2026-12-01 20:19:11,684 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "d18151c38c75fc70b9c7996a36ddb98b99ceed997f4b82119973ba6a422bff47", "old_sha256": "2fe10fabcbc9ca8df8daa0e0a31c5a326349aae4b6f8c7d74ce7658d54d005aa", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+127.0.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,860 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 15}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:11,864 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 15}
+172.19.0.1 - - [01/Dec/2026:20:19:11 +0000] "POST /api/deploys/15/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,012 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 15}
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/deploys/15 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9969 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,035 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "498288908ee839caff175961d7fc72a09c09ca11d02bc54301897b435712aeff", "team": "platform"}
+2026-12-01 20:19:12,036 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "498288908ee839caff175961d7fc72a09c09ca11d02bc54301897b435712aeff", "old_sha256": "d18151c38c75fc70b9c7996a36ddb98b99ceed997f4b82119973ba6a422bff47", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,219 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 16}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,222 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 16}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys/16/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,375 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 16}
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/deploys/16 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9972 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,399 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "adf104850f40b1694d6dfcc4729506d1fe4bebf5b319c1f15187fa1ebec072f9", "team": "platform"}
+2026-12-01 20:19:12,400 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "adf104850f40b1694d6dfcc4729506d1fe4bebf5b319c1f15187fa1ebec072f9", "old_sha256": "498288908ee839caff175961d7fc72a09c09ca11d02bc54301897b435712aeff", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,581 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 17}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,584 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 17}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys/17/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,734 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 17}
+172.19.0.5 - - [01/Dec/2026:20:19:12 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/deploys/17 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9975 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,758 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "aff485c670eedbc0b003496403b3cb5ce16eb7d43b311ca37b597353ecbe44e2", "team": "platform"}
+2026-12-01 20:19:12,758 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "aff485c670eedbc0b003496403b3cb5ce16eb7d43b311ca37b597353ecbe44e2", "old_sha256": "adf104850f40b1694d6dfcc4729506d1fe4bebf5b319c1f15187fa1ebec072f9", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,945 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 18}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:12,949 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 18}
+172.19.0.1 - - [01/Dec/2026:20:19:12 +0000] "POST /api/deploys/18/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,104 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 18}
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/deploys/18 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9978 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,129 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "739b5ddafe845e5b0992a61d6b16c372c5a4cd6cdde192477fe73c91a091778f", "team": "platform"}
+2026-12-01 20:19:13,130 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "739b5ddafe845e5b0992a61d6b16c372c5a4cd6cdde192477fe73c91a091778f", "old_sha256": "aff485c670eedbc0b003496403b3cb5ce16eb7d43b311ca37b597353ecbe44e2", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,312 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 19}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,316 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 19}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/deploys/19/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,465 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 19}
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/deploys/19 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9981 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,492 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "3494970c9febfe20a6b3d344c845ad045fed5c13d2a3d3b3821da9217b4d29df", "team": "platform"}
+2026-12-01 20:19:13,492 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "3494970c9febfe20a6b3d344c845ad045fed5c13d2a3d3b3821da9217b4d29df", "old_sha256": "739b5ddafe845e5b0992a61d6b16c372c5a4cd6cdde192477fe73c91a091778f", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,680 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 20}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,683 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 20}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/deploys/20/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,836 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 20}
+172.19.0.5 - - [01/Dec/2026:20:19:13 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/deploys/20 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9981 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:13,860 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "5d375180e5206bc7280dfd5f67a11f7e6359faca15187bf5409c4622e18ed575", "team": "platform"}
+2026-12-01 20:19:13,861 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "5d375180e5206bc7280dfd5f67a11f7e6359faca15187bf5409c4622e18ed575", "old_sha256": "3494970c9febfe20a6b3d344c845ad045fed5c13d2a3d3b3821da9217b4d29df", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:13 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,044 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 21}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,047 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 21}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/deploys/21/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [01/Dec/2026:20:19:14 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,190 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "direct", "approved_by": "bob", "artifact": "payments-service:1.4.3", "deploy_id": 21}
+172.19.0.5 - - [01/Dec/2026:20:19:14 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /api/deploys/21 HTTP/1.1" 200 192 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 9981 "-" "Python-urllib/3.12"
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,216 INFO deploydash audit plugin.registered actor=bob {"name": "platform/build-notifier", "sha256": "fe07a3d6d034a3c329399b4839ed7ce93fd982e634526a0518e1d29f51663d0b", "team": "platform"}
+2026-12-01 20:19:14,216 INFO deploydash audit plugin.digest_changed actor=bob {"name": "platform/build-notifier", "new_sha256": "fe07a3d6d034a3c329399b4839ed7ce93fd982e634526a0518e1d29f51663d0b", "old_sha256": "5d375180e5206bc7280dfd5f67a11f7e6359faca15187bf5409c4622e18ed575", "previous_owner": "platform", "team": "platform"}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,408 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
+2026-12-01 20:19:14,613 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "68f15171d1da1d42671a2173c67c42438cb4a2d34b4d2d89048bddb7994a07fc", "team": "team-alpha"}
+2026-12-01 20:19:14,614 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "68f15171d1da1d42671a2173c67c42438cb4a2d34b4d2d89048bddb7994a07fc", "old_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+2026-12-01 20:19:14,858 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 22}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:14,861 WARNING deploydash deploy 22 executed under approval of deploy 1
+2026-12-01 20:19:14,863 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "inherited:1", "approved_by": null, "artifact": "payments-service:1.4.2", "deploy_id": 22}
+172.19.0.1 - - [01/Dec/2026:20:19:14 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+127.0.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+2026-12-01 20:19:15,490 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "team": "team-alpha"}
+2026-12-01 20:19:15,490 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "old_sha256": "68f15171d1da1d42671a2173c67c42438cb4a2d34b4d2d89048bddb7994a07fc", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:15 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+172.19.0.1 - - [01/Dec/2026:20:19:15 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
+2026-12-01 20:19:15,736 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "1a88fa23301d7a1e006df2047591a3444df2b2f7c0e04fd05341cc1409815571", "team": "team-alpha"}
+2026-12-01 20:19:15,737 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "1a88fa23301d7a1e006df2047591a3444df2b2f7c0e04fd05341cc1409815571", "old_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:15 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+2026-12-01 20:19:15,989 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 23}
+172.19.0.1 - - [01/Dec/2026:20:19:15 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:15,991 WARNING deploydash deploy 23 executed under approval of deploy 1
+2026-12-01 20:19:15,993 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "inherited:1", "approved_by": null, "artifact": "payments-service:1.4.2", "deploy_id": 23}
+172.19.0.1 - - [01/Dec/2026:20:19:15 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+2026-12-01 20:19:16,590 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "team": "team-alpha"}
+2026-12-01 20:19:16,591 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "old_sha256": "1a88fa23301d7a1e006df2047591a3444df2b2f7c0e04fd05341cc1409815571", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:16 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+172.19.0.1 - - [01/Dec/2026:20:19:16 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
+2026-12-01 20:19:16,846 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "2fda879212898b06c81a1d6296c1c5207faf34437d31b4c393e3ee9b3c899f95", "team": "team-alpha"}
+2026-12-01 20:19:16,847 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "2fda879212898b06c81a1d6296c1c5207faf34437d31b4c393e3ee9b3c899f95", "old_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:16 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+2026-12-01 20:19:17,114 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 24}
+172.19.0.1 - - [01/Dec/2026:20:19:17 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:17,117 WARNING deploydash deploy 24 executed under approval of deploy 1
+2026-12-01 20:19:17,118 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "inherited:1", "approved_by": null, "artifact": "payments-service:1.4.2", "deploy_id": 24}
+172.19.0.1 - - [01/Dec/2026:20:19:17 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+2026-12-01 20:19:17,681 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "team": "team-alpha"}
+2026-12-01 20:19:17,682 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "old_sha256": "2fda879212898b06c81a1d6296c1c5207faf34437d31b4c393e3ee9b3c899f95", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:17 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+172.19.0.1 - - [01/Dec/2026:20:19:17 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
+2026-12-01 20:19:17,895 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "b7ed2eb47d1767d2784b29b9669302901115d11316b3af2bfc52faa36e16ccb8", "team": "team-alpha"}
+2026-12-01 20:19:17,896 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "b7ed2eb47d1767d2784b29b9669302901115d11316b3af2bfc52faa36e16ccb8", "old_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:17 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+127.0.0.1 - - [01/Dec/2026:20:19:17 +0000] "GET /healthz HTTP/1.1" 200 32 "-" "Python-urllib/3.12"
+2026-12-01 20:19:18,136 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 25}
+172.19.0.1 - - [01/Dec/2026:20:19:18 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:18,138 WARNING deploydash deploy 25 executed under approval of deploy 1
+2026-12-01 20:19:18,139 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "inherited:1", "approved_by": null, "artifact": "payments-service:1.4.2", "deploy_id": 25}
+172.19.0.1 - - [01/Dec/2026:20:19:18 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+2026-12-01 20:19:18,675 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "team": "team-alpha"}
+2026-12-01 20:19:18,675 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "old_sha256": "b7ed2eb47d1767d2784b29b9669302901115d11316b3af2bfc52faa36e16ccb8", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:18 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+172.19.0.1 - - [01/Dec/2026:20:19:18 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
+2026-12-01 20:19:18,886 INFO deploydash audit plugin.registered actor=alice {"name": "deploy-runner-utils", "sha256": "168744d599a4eb30d919fc3f8b763bd327cf5667493413592376240070d23528", "team": "team-alpha"}
+2026-12-01 20:19:18,886 INFO deploydash audit plugin.digest_changed actor=alice {"name": "deploy-runner-utils", "new_sha256": "168744d599a4eb30d919fc3f8b763bd327cf5667493413592376240070d23528", "old_sha256": "97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01", "previous_owner": "team-alpha", "team": "team-alpha"}
+172.19.0.1 - - [01/Dec/2026:20:19:18 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
+2026-12-01 20:19:19,129 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 26}
+172.19.0.1 - - [01/Dec/2026:20:19:19 +0000] "POST /api/deploys HTTP/1.1" 201 37 "-" "Python-urllib/3.12"
+2026-12-01 20:19:19,131 WARNING deploydash deploy 26 executed under approval of deploy 1
+2026-12-01 20:19:19,132 INFO deploydash audit deploy.executed actor=svc-ci {"approval_source": "inherited:1", "approved_by": null, "artifact": "payments-service:1.4.2", "deploy_id": 26}
+172.19.0.1 - - [01/Dec/2026:20:19:19 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"

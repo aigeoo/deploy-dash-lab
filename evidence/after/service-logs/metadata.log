@@ -1,0 +1,7 @@
+[2026-12-01 20:17:08 +0000] [7] [INFO] Starting gunicorn 23.0.0
+[2026-12-01 20:17:08 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
+[2026-12-01 20:17:08 +0000] [7] [INFO] Using worker: sync
+[2026-12-01 20:17:08 +0000] [8] [INFO] Booting worker with pid: 8
+127.0.0.1 - - [01/Dec/2026:20:17:11 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [01/Dec/2026:20:17:14 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [01/Dec/2026:20:17:17 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"

@@ -1,0 +1,9 @@
+lab up with fixes: A09
+
+20 benign iterations, 5 attack rounds (4 attacks each)
+
+rule    TP   FN   FP  recall precision  description
+D-1     10    0    0    1.00      1.00  prod plugin name registered (or attempted) by a non-owning team
+D-2      5    0    0    1.00      1.00  plugin digest changed
+D-3      5    0    0    1.00      1.00  deploy executed or attempted without a direct approval
+D-4      5    0    0    1.00      1.00  cloud-credential request to the metadata service

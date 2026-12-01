@@ -1,0 +1,6 @@
+== PoC A07: presenting the repository-seeded CI token as a runner ==
+{"error":"forbidden"}
+
+== PoC A07: token reuse for /api/runner/resolve ==
+HTTP 403
+PoC A07: static token rejected (hardened)

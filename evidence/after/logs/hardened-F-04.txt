@@ -1,0 +1,10 @@
+== PoC A08: push poisoned tarball to mirror over plain HTTP ==
+<!doctype html>
+<html lang=en>
+<title>403 Forbidden</title>
+<h1>Forbidden</h1>
+<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
+
+== PoC A08: register and confirm the poisoned digest is now canonical ==
+{"error":"plugin names must be namespaced as team/name"}
+PoC A08: poisoned tarball not registered (blocked)

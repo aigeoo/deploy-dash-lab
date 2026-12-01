@@ -1,0 +1,6 @@
+injected payload: 'app.log; id; hostname'
+command output (first 300 chars):
+2026-12-01 20:17:04,726 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
+2026-12-01 20:17:04,729 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
+2026-12-01 20:17:05,058 INFO deploydash audit deploy.executed actor=svc-ci {"artif
+PoC A03: shell command injection via log path: SUCCESS

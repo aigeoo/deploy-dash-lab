@@ -1,0 +1,6 @@
+ok   deploy end to end: deploy 2 executed by runner; deploy 2: plugin platform/deploy-runner-utils (owner platform)
+ok   tail build log: runner read 348 bytes of app.log
+ok   read vault: lead read vault blob (ecb-demo)
+ok   publish team plugin: platform published platform/build-notifier sha256=9ada11eb1cf3
+ok   resolve prod plugin: deploy-runner-utils resolves to platform/deploy-runner-utils (owner platform)
+benign replay passed

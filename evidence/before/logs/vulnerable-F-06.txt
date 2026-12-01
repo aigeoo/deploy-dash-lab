@@ -1,0 +1,12 @@
+== PoC A05: Docker socket visible from the runner container ==
+srw-rw---- 1 root 126 0 Dec  1 16:08 /var/run/docker.sock
+
+== PoC A05: host daemon answers a call from inside the runner ==
+HTTP/1.0 200 OK
+PoC A05: host Docker daemon reachable from runner: SUCCESS
+
+== PoC A05: dashboard debug endpoint exposed without authentication ==
+mirror: http://mirror:8081
+python: 3.12.16 (main, Nov 2
+
+PoC A05: socket mount + unauthenticated debug endpoint: SUCCESS

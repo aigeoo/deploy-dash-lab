@@ -1,0 +1,117 @@
+{
+  "profile": "vulnerable",
+  "passed": true,
+  "benign_failures": [],
+  "results": [
+    {
+      "profile": "vulnerable",
+      "finding": "F-01",
+      "fix": "A07",
+      "title": "static runner token",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A07: static repo-seeded token accepted as runner identity: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-02",
+      "fix": "A02",
+      "title": "ECB vault blob, key in image",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A02: credential recovered from ECB blob: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-03",
+      "fix": "A01",
+      "title": "plugin name shadowing",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A01: prod plugin shadowed by a dev-registered plugin: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-04",
+      "fix": "A08",
+      "title": "unsigned tarball swap",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A08: poisoned tarball accepted and its digest pinned: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-05",
+      "fix": "A06",
+      "title": "Zip-Slip extraction",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A06: Zip-Slip escape from plugin sandbox: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-06",
+      "fix": "A05",
+      "title": "Docker socket + debug endpoint",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A05: socket mount + unauthenticated debug endpoint: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-07",
+      "fix": "A03",
+      "title": "shell injection in log path",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A03: shell command injection via log path: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-08",
+      "fix": "A04",
+      "title": "stale-approval rescue",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A04: unapproved deploy executed via stale-approval design flaw: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-09",
+      "fix": "A10",
+      "title": "runner reaches metadata service",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A10: flat network + SSRF from runner to metadata: SUCCESS"
+    },
+    {
+      "profile": "vulnerable",
+      "finding": "F-10",
+      "fix": "A09",
+      "title": "chain leaves no audit trail",
+      "fixes_active": "none",
+      "expected": "exploited",
+      "observed": "exploited",
+      "passed": true,
+      "evidence": "PoC A09: none of ['deploy.execute_denied', 'plugin.digest_changed', 'plugin.register_denied', 'plugin.registered'] logged - chain left no trail: SUCCESS"
+    }
+  ]
+}

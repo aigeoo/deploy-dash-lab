@@ -1,0 +1,4 @@
+ciphertext: 252e392d423f252a2148415e5c796461
+distinct 8-byte blocks: 2/2 (ECB leaks equality)
+decrypted credential: 'AKIA-FAKE-123\x00\x00\x00'
+PoC A02: credential recovered from ECB blob: SUCCESS

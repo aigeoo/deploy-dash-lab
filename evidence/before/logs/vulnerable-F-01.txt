@@ -1,0 +1,6 @@
+== PoC A07: presenting the repository-seeded CI token as a runner ==
+{"log":"2026-12-01 20:17:04,726 INFO deploydash audit deploy.proposed actor=alice {\"artifact\": \"p
+
+== PoC A07: token reuse for /api/runner/resolve ==
+HTTP 200
+PoC A07: static repo-seeded token accepted as runner identity: SUCCESS

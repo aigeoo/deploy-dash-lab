@@ -1,0 +1,3 @@
+proposed deploy 3 (status=201, status field: proposed)
+runner execute -> HTTP 200: {'status': 'executed'}
+PoC A04: unapproved deploy executed via stale-approval design flaw: SUCCESS

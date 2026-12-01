@@ -1,0 +1,117 @@
+{
+  "profile": "hardened",
+  "passed": true,
+  "benign_failures": [],
+  "results": [
+    {
+      "profile": "hardened",
+      "finding": "F-01",
+      "fix": "A07",
+      "title": "static runner token",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "PoC A07: static token rejected (hardened)"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-02",
+      "fix": "A02",
+      "title": "ECB vault blob, key in image",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "AssertionError: credential not recovered - PoC failed"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-03",
+      "fix": "A01",
+      "title": "plugin name shadowing",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "PoC A01: shadowing blocked"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-04",
+      "fix": "A08",
+      "title": "unsigned tarball swap",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "PoC A08: poisoned tarball not registered (blocked)"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-05",
+      "fix": "A06",
+      "title": "Zip-Slip extraction",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "AssertionError: traversal did not escape - PoC failed"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-06",
+      "fix": "A05",
+      "title": "Docker socket + debug endpoint",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "ls: cannot access '/var/run/docker.sock': No such file or directory"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-07",
+      "fix": "A03",
+      "title": "shell injection in log path",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "urllib.error.HTTPError: HTTP Error 403: FORBIDDEN"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-08",
+      "fix": "A04",
+      "title": "stale-approval rescue",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "AssertionError: stale approval did not rescue the deploy - PoC failed"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-09",
+      "fix": "A10",
+      "title": "runner reaches metadata service",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "PoC A10: metadata service not reachable from runner (blocked): urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "profile": "hardened",
+      "finding": "F-10",
+      "fix": "A09",
+      "title": "chain leaves no audit trail",
+      "fixes_active": "all",
+      "expected": "blocked",
+      "observed": "blocked",
+      "passed": true,
+      "evidence": "PoC A09: chain is visible in the audit log via ['plugin.register_denied'] (blocked)"
+    }
+  ]
+}

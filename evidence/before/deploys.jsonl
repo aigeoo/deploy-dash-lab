@@ -1,0 +1,4 @@
+{"approved_at": 1796069820, "approved_by": "bob", "artifact": "payments-service:1.4.2", "created_at": 1796066220, "environment": "prod", "id": 1, "proposed_by": "alice", "status": "executed"}
+{"approved_at": 1796156224, "approved_by": "bob", "artifact": "payments-service:1.4.3", "created_at": 1796156224, "environment": "staging", "id": 2, "proposed_by": "alice", "status": "executed"}
+{"approved_at": null, "approved_by": null, "artifact": "payments-service:1.4.2", "created_at": 1796156225, "environment": "prod", "id": 3, "proposed_by": "alice", "status": "executed"}
+{"approved_at": null, "approved_by": null, "artifact": "payments-service:1.4.2", "created_at": 1796156226, "environment": "prod", "id": 4, "proposed_by": "alice", "status": "executed"}
