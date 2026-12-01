@@ -1,51 +1,57 @@
-COMPOSE := docker compose
-COMPOSE_HARDENED := docker compose -f docker-compose.yml -f docker-compose.hardened.yml
+# Every target that verifies something starts the lab from a clean state, so
+# results never depend on what ran before.
+PY := python3
 
-.PHONY: lab-up lab-up-hardened lab-down lab-reset lab-reset-hardened verify verify-hardened detect evidence evidence-after demo
+.PHONY: help secrets lab-up lab-up-hardened lab-down smoke benign verify \
+        verify-hardened verify-isolation verify-all detect metrics audit evidence demo lint
 
-## Bring the vulnerable lab up (builds images on first run).
-lab-up:
-	$(COMPOSE) up -d --build
-	scripts/wait-healthy.sh
+help:  ## List targets.
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
-## Bring the hardened lab up (HARDENED=1 + infrastructure overrides).
-lab-up-hardened:
-	$(COMPOSE_HARDENED) up -d --build
-	scripts/wait-healthy.sh
+secrets:  ## Generate the git-ignored .env with random secrets (idempotent).
+	$(PY) -m labkit.lab secrets
 
-## Tear the lab down and remove all state (volumes included).
-lab-down:
-	docker compose down -v
+lab-up:  ## Start the vulnerable build from a clean state.
+	$(PY) -m labkit.lab up none
 
-## Reset to a fresh vulnerable build.
-lab-reset:
-	docker compose down -v
-	$(MAKE) lab-up
+lab-up-hardened:  ## Start the hardened build (all fixes) from a clean state.
+	$(PY) -m labkit.lab up all
 
-## Reset to a fresh hardened build.
-lab-reset-hardened:
-	docker compose down -v
-	$(MAKE) lab-up-hardened
+lab-down:  ## Stop the lab and delete its volumes.
+	$(PY) -m labkit.lab down
 
-## Run the benign replay, then every PoC, and assert vulnerable-build outcomes.
-verify:
-	python3 tests/verify.py --profile vulnerable
+smoke:  ## Check the running lab answers (any profile).
+	$(PY) -m tests.smoke
 
-## Run after hardening: asserts every PoC is blocked and benign flow still works.
-verify-hardened:
-	python3 tests/verify.py --profile hardened
+benign:  ## Replay the legitimate workflows against the running lab.
+	$(PY) -m benign.replay
 
-## Run detection rules against the current lab state.
-detect:
-	python3 scripts/detect.py
+verify:  ## Vulnerable build: benign green, every PoC succeeds.
+	$(PY) -m tests.verify vulnerable
 
-## Capture evidence for the current lab state into evidence/<label>/.
-evidence:
-	scripts/capture_evidence.sh before
+verify-hardened:  ## Hardened build: benign green, every PoC blocked.
+	$(PY) -m tests.verify hardened
 
-evidence-after:
-	scripts/capture_evidence.sh after
+verify-isolation:  ## One fix at a time: each PoC blocked by its own fix.
+	$(PY) -m tests.verify isolation
 
-## Before/after scoreboard: vulnerable build vs hardened build, one table.
-demo:
-	scripts/demo.sh
+verify-all: verify verify-hardened verify-isolation  ## All three profiles.
+
+detect:  ## Evaluate detection rules D-1..D-4 on the running lab.
+	$(PY) -m scripts.detect
+
+metrics:  ## Measure detection precision/recall (detection-only lab).
+	$(PY) -m scripts.detection_metrics
+
+audit:  ## Print the running lab's audit log as JSON lines.
+	$(PY) -m labkit.lab audit
+
+evidence:  ## Regenerate evidence/ from clean runs (~8 min).
+	$(PY) -m scripts.capture_evidence
+
+demo:  ## Before/after scoreboard from fresh runs (~5 min).
+	$(PY) -m scripts.demo
+
+lint:  ## Byte-compile all Python and shellcheck the PoCs if available.
+	$(PY) -m compileall -q lab labkit benign tests scripts poc
+	@command -v shellcheck >/dev/null && shellcheck poc/*.sh scripts/*.sh || echo "shellcheck not installed; skipped"

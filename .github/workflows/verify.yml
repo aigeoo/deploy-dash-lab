@@ -2,24 +2,37 @@ name: verify
 
 on:
   push:
-    branches: [master, main]
+    branches: [main, master, hardening-v2]
   pull_request:
 
 jobs:
-  vulnerable:
-    runs-on: ubuntu-latest
+  lint:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Verify vulnerable build (all PoCs must succeed)
-        run: |
-          make lab-up
-          python3 tests/verify.py --profile vulnerable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make lint
 
-  hardened:
-    runs-on: ubuntu-latest
+  verify:
+    needs: lint
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [vulnerable, hardened, isolation]
     steps:
       - uses: actions/checkout@v4
-      - name: Verify hardened build (all PoCs must be blocked)
-        run: |
-          make lab-reset-hardened
-          python3 tests/verify.py --profile hardened
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify ${{ matrix.profile }} profile
+        run: python3 -m tests.verify ${{ matrix.profile }} --json results.json --log-dir logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-${{ matrix.profile }}
+          path: |
+            results.json
+            logs/
