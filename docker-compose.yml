@@ -1,68 +1,91 @@
+# Base topology. This file alone is the vulnerable build; `python3 -m labkit.lab up`
+# adds LAB_FIXES and the infrastructure overlays in compose/ for hardened runs.
+# Secrets come from the git-ignored .env (see .env.example / `make secrets`).
 name: deploy-dash-lab
+
+x-healthcheck: &healthcheck
+  interval: 3s
+  timeout: 3s
+  retries: 20
 
 services:
   dashboard:
-    build: ./lab/dashboard
+    build:
+      context: ./lab
+      dockerfile: dashboard/Dockerfile
     init: true
     ports:
       - "127.0.0.1:8080:8080"
+    env_file: ./lab/runner/seeds.env
     environment:
-      DASHBOARD_DB: /var/lib/dashboard/app.db
+      LAB_FIXES: ${LAB_FIXES:-}
       MIRROR_URL: http://mirror:8081
-      LOG_DIR: /var/log/app
-      SEED_PLUGIN_DIR: /srv/seed-plugin
+      RUNNER_NODE_KEY: ${RUNNER_NODE_KEY:-}
+      VAULT_KEY: ${VAULT_KEY:-}
+      MIRROR_TOKEN: ${MIRROR_TOKEN:-}
     volumes:
       - dashboard-db:/var/lib/dashboard
       - shared-logs:/var/log/app
-    networks: [edge, internal]
+    networks: [internal]
     healthcheck:
+      <<: *healthcheck
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
+    depends_on:
+      mirror:
+        condition: service_healthy
 
   runner:
-    build: ./lab/runner
+    build:
+      context: ./lab
+      dockerfile: runner/Dockerfile
     init: true
+    env_file: ./lab/runner/seeds.env
     environment:
-      DASHBOARD_URL: http://dashboard:8080
-      MIRROR_URL: http://mirror:8081
-      RUNNER_SERVICE_TOKEN: svc-ci-static-token-0001
+      LAB_FIXES: ${LAB_FIXES:-}
+      RUNNER_NODE_KEY: ${RUNNER_NODE_KEY:-}
+      MIRROR_TOKEN: ${MIRROR_TOKEN:-}
     volumes:
       - shared-logs:/var/log/app
+      # F-06: host Docker socket mounted "for nested builds" (removed by compose/fix-a05.yml).
       - /var/run/docker.sock:/var/run/docker.sock
+    networks: [internal]
     depends_on:
       dashboard:
         condition: service_healthy
-      mirror:
-        condition: service_started
-    networks: [internal]
 
   mirror:
-    build: ./lab/mirror
+    build:
+      context: ./lab
+      dockerfile: mirror/Dockerfile
     init: true
     ports:
       - "127.0.0.1:8081:8081"
+    environment:
+      LAB_FIXES: ${LAB_FIXES:-}
+      MIRROR_TOKEN: ${MIRROR_TOKEN:-}
     volumes:
       - plugin-store:/srv/plugins
     networks: [internal]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz')"]
 
   metadata:
-    build: ./lab/metadata
+    build:
+      context: ./lab
+      dockerfile: metadata/Dockerfile
     init: true
+    environment:
+      LAB_FIXES: ${LAB_FIXES:-}
+    # F-09: the credential service sits on the same flat network as the runner.
     networks:
       internal:
-        aliases:
-          - metadata.internal
-
-  attacker:
-    image: python:3.12-slim
-    command: ["sleep", "infinity"]
-    init: true
-    networks: [edge]
+        aliases: [metadata.internal]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')"]
 
 networks:
-  edge:
   internal:
 
 volumes:

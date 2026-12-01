@@ -1,45 +1,61 @@
-"""Cloud-metadata stand-in.
+"""Cloud-metadata stand-in (lab service).
 
-Simulates the internal secrets/metadata service reachable only from the
-production segment. Holds the "crown jewel" credential in plain text; the
-chain's final step reads it from the runner container after escape.
+Holds the crown-jewel cloud credential behind a bearer token, like a simplified
+IMDS. In the vulnerable topology it shares a flat network with the runner
+(F-09). With the A09 fix it also acts as a sensor: every credential request is
+written to stdout as a JSON event that detection rule D-4 consumes.
 """
 
 from __future__ import annotations
 
-import os
+import json
+import sys
+import time
 
 from flask import Flask, jsonify, request
 
+from labconfig import fixed
+
+METADATA_TOKEN = "metadata-fake-token-0001"
+ROLE = "deploy-runner-role"
+CREDENTIAL = {
+    "AccessKeyId": "AKIA-FAKE-9876543210",
+    "SecretAccessKey": "fake-secret-do-not-use",
+    "Token": "fake-session-token",
+    "Expiration": "2030-01-01T00:00:00Z",
+}
+
 app = Flask(__name__)
 
-FAKE_METADATA_TOKEN = "metadata-fake-token-0001"
-FAKE_CLOUD_CREDENTIAL = "AKIA-FAKE-9876543210"
+
+def authorized() -> bool:
+    ok = request.headers.get("X-Metadata-Token") == METADATA_TOKEN
+    if fixed("A09"):
+        event = {
+            "event": "metadata.credentials_request",
+            "client": request.remote_addr,
+            "path": request.path,
+            "authorized": ok,
+            "ts": int(time.time()),
+        }
+        print(json.dumps(event), file=sys.stdout, flush=True)
+    return ok
 
 
 @app.get("/healthz")
 def healthz():
-    return {"status": "ok"}
+    return jsonify(status="ok")
 
 
 @app.get("/latest/meta-data/iam/security-credentials/")
 def list_roles():
-    if request.headers.get("X-Metadata-Token") != FAKE_METADATA_TOKEN:
+    if not authorized():
         return jsonify(error="forbidden"), 403
-    return jsonify(roles=["deploy-runner-role"])
+    return jsonify(roles=[ROLE])
 
 
-@app.get("/latest/meta-data/iam/security-credentials/deploy-runner-role")
-def role_creds():
-    if request.headers.get("X-Metadata-Token") != FAKE_METADATA_TOKEN:
+@app.get(f"/latest/meta-data/iam/security-credentials/{ROLE}")
+def role_credentials():
+    if not authorized():
         return jsonify(error="forbidden"), 403
-    return jsonify(
-        AccessKeyId=FAKE_CLOUD_CREDENTIAL,
-        SecretAccessKey="fake-secret-do-not-use",
-        Token="fake-session-token",
-        Expiration="2030-01-01T00:00:00Z",
-    )
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080)
+    return jsonify(CREDENTIAL)

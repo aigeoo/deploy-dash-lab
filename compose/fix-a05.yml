@@ -1,0 +1,5 @@
+# F-06 (A05) fix: the runner no longer mounts the host Docker socket.
+services:
+  runner:
+    volumes: !override
+      - shared-logs:/var/log/app

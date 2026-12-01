@@ -12,6 +12,6 @@ echo "[deploy-runner-utils] running standard pre-deploy checks"
 EOF
 chmod +x "$stage/deploy-runner-utils/hook.sh"
 
-mkdir -p lab/dashboard/seed
-tar -czf lab/dashboard/seed/deploy-runner-utils.tar.gz -C "$stage" deploy-runner-utils
-echo "seed plugin regenerated: lab/dashboard/seed/deploy-runner-utils.tar.gz"
+mkdir -p lab/seed
+tar -czf lab/seed/deploy-runner-utils.tar.gz -C "$stage" deploy-runner-utils
+echo "seed plugin regenerated: lab/seed/deploy-runner-utils.tar.gz"

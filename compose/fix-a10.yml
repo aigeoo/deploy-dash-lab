@@ -1,0 +1,11 @@
+# F-09 (A10) fix: the credential service moves to an isolated control-plane
+# network that the runner (and any plugin it executes) cannot reach.
+services:
+  metadata:
+    networks: !override
+      controlplane:
+        aliases: [metadata.internal]
+
+networks:
+  controlplane:
+    internal: true
