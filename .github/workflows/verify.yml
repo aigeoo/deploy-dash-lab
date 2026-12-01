@@ -1,0 +1,25 @@
+name: verify
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  vulnerable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify vulnerable build (all PoCs must succeed)
+        run: |
+          make lab-up
+          python3 tests/verify.py --profile vulnerable
+
+  hardened:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify hardened build (all PoCs must be blocked)
+        run: |
+          make lab-reset-hardened
+          python3 tests/verify.py --profile hardened

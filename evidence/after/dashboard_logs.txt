@@ -1,0 +1,91 @@
+dashboard-1  |  * Serving Flask app 'app'
+dashboard-1  |  * Debug mode: off
+dashboard-1  | 2026-12-01 19:40:51,677 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+dashboard-1  |  * Running on all addresses (0.0.0.0)
+dashboard-1  |  * Running on http://127.0.0.1:8080
+dashboard-1  |  * Running on http://172.20.0.3:8080
+dashboard-1  | 2026-12-01 19:40:51,677 INFO [33mPress CTRL+C to quit[0m
+dashboard-1  | 2026-12-01 19:40:56,605 INFO 127.0.0.1 - - [01/Dec/2026 19:40:56] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:40:57,193 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:40:57,560 INFO audit deploy.proposed actor=alice deploy 2 payments-service:1.4.3
+dashboard-1  | 2026-12-01 19:40:57,561 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:40:57,586 INFO audit deploy.approved actor=bob deploy 2
+dashboard-1  | 2026-12-01 19:40:57,587 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "POST /api/deploys/2/approve HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:40:57,594 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,599 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,605 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:40:57,612 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,623 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,630 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,681 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:40:57,705 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:40:57,712 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:57,735 INFO 172.20.0.1 - - [01/Dec/2026 19:40:57] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:40:58,257 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[31m[1mGET /api/runner/logs?path=app.log;%20id;%20hostname HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:58,320 INFO audit deploy.proposed actor=alice deploy 3 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:40:58,320 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:40:58,323 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:58,700 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:40:58,704 INFO audit deploy.proposed actor=alice deploy 4 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:40:58,704 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:40:58,706 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:40:58,832 INFO 172.20.0.1 - - [01/Dec/2026 19:40:58] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:00,307 INFO audit deploy.proposed actor=alice deploy 5 payments-service:1.4.3
+dashboard-1  | 2026-12-01 19:41:00,307 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:00,333 INFO audit deploy.approved actor=bob deploy 5
+dashboard-1  | 2026-12-01 19:41:00,333 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "POST /api/deploys/5/approve HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:00,340 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,346 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,353 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:00,362 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,373 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,381 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,433 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:00,458 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:00,466 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,488 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:00,843 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mGET /api/runner/logs?path=app.log;%20id;%20hostname HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:00,904 INFO audit deploy.proposed actor=alice deploy 6 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:41:00,905 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:00,907 INFO 172.20.0.1 - - [01/Dec/2026 19:41:00] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:01,297 INFO 172.20.0.1 - - [01/Dec/2026 19:41:01] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:01,301 INFO audit deploy.proposed actor=alice deploy 7 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:41:01,302 INFO 172.20.0.1 - - [01/Dec/2026 19:41:01] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:01,304 INFO 172.20.0.1 - - [01/Dec/2026 19:41:01] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:01,422 INFO 172.20.0.1 - - [01/Dec/2026 19:41:01] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:01,691 INFO 127.0.0.1 - - [01/Dec/2026 19:41:01] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:05,806 INFO 172.20.0.1 - - [01/Dec/2026 19:41:05] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:05,813 INFO 172.20.0.1 - - [01/Dec/2026 19:41:05] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:06,775 INFO 127.0.0.1 - - [01/Dec/2026 19:41:06] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:08,032 INFO 172.20.0.1 - - [01/Dec/2026 19:41:08] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 502 -
+dashboard-1  | 2026-12-01 19:41:11,860 INFO 127.0.0.1 - - [01/Dec/2026 19:41:11] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:12,217 INFO audit plugin.registered actor=alice team-alpha/test-plugin sha=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+dashboard-1  | 2026-12-01 19:41:12,218 INFO 172.20.0.1 - - [01/Dec/2026 19:41:12] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:13,345 INFO 172.20.0.1 - - [01/Dec/2026 19:41:13] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 409 -
+dashboard-1  | 2026-12-01 19:41:14,892 INFO audit plugin.registered actor=alice team-alpha/test-plugin sha=59350faf6525959da4ecb022418c7de1ab79f79336e357d5620478ed69a96b89
+dashboard-1  | 2026-12-01 19:41:14,892 INFO audit plugin.digest_changed actor=alice team-alpha/test-plugin old=9f86d081884c new=59350faf6525
+dashboard-1  | 2026-12-01 19:41:14,893 INFO 172.20.0.1 - - [01/Dec/2026 19:41:14] "[35m[1mPOST /api/plugins HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:16,208 INFO audit deploy.proposed actor=alice deploy 8 payments-service:1.4.3
+dashboard-1  | 2026-12-01 19:41:16,209 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:16,236 INFO audit deploy.approved actor=bob deploy 8
+dashboard-1  | 2026-12-01 19:41:16,236 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "POST /api/deploys/8/approve HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:16,243 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,250 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,256 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:16,263 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,272 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/logs?path=app.log HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,279 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,332 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "GET /api/vault HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:16,354 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:16,361 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/resolve/deploy-runner-utils HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,384 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:16,719 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mGET /api/runner/logs?path=app.log;%20id;%20hostname HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,780 INFO audit deploy.proposed actor=alice deploy 9 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:41:16,781 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:16,783 INFO 172.20.0.1 - - [01/Dec/2026 19:41:16] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:16,937 INFO 127.0.0.1 - - [01/Dec/2026 19:41:16] "GET /healthz HTTP/1.1" 200 -
+dashboard-1  | 2026-12-01 19:41:17,161 INFO 172.20.0.1 - - [01/Dec/2026 19:41:17] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -
+dashboard-1  | 2026-12-01 19:41:17,165 INFO audit deploy.proposed actor=alice deploy 10 payments-service:1.4.2
+dashboard-1  | 2026-12-01 19:41:17,165 INFO 172.20.0.1 - - [01/Dec/2026 19:41:17] "[35m[1mPOST /api/deploys HTTP/1.1[0m" 201 -
+dashboard-1  | 2026-12-01 19:41:17,166 INFO 172.20.0.1 - - [01/Dec/2026 19:41:17] "[31m[1mPOST /api/runner/execute HTTP/1.1[0m" 403 -
+dashboard-1  | 2026-12-01 19:41:17,285 INFO 172.20.0.1 - - [01/Dec/2026 19:41:17] "[31m[1mPOST /api/plugins HTTP/1.1[0m" 400 -

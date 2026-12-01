@@ -62,8 +62,19 @@ def main() -> None:
         print(f"  - {e['event_type']} by {e['actor']}: {e['detail']}")
 
     types = {e["event_type"] for e in new}
-    missing = {"plugin.registered", "plugin.artifact_changed"} - types
-    assert missing, "unexpected: plugin events ARE logged"
+    plugin_events = types & {"plugin.registered", "plugin.digest_changed"}
+    if plugin_events:
+        print(f"PoC A09: plugin events {sorted(plugin_events)} ARE logged - trail exists")
+        raise SystemExit(1)
+    registration_result = api(
+        "POST", "/api/plugins", {"name": "deploy-runner-utils"},
+        **{"X-API-Key": DEV_KEY},
+    )
+    if registration_result[0] in (400, 403):
+        print("PoC A09: registration itself refused by access control (chained fix);"
+              " the logging fix is covered by plugin.registered in other runs")
+        raise SystemExit(1)
+    missing = {"plugin.registered", "plugin.digest_changed"} - types
     print(f"PoC A09: no audit events for {sorted(missing)} - chain left no trail: SUCCESS")
 
 

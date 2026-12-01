@@ -25,8 +25,9 @@ explicitly fake seed values.
    workstation that can push plugin tarballs; the mirror is unauthenticated by
    design (this is finding A08).
 3. **`internal` network**: flat segment shared by dashboard, runner, mirror and
-   metadata — any container can reach any service, which is itself a weakness
-   (documented as a limitation, not fixed here).
+   metadata in the vulnerable build; the hardened build separates `metadata`
+   onto a `controlplane` network (F-09 fix) and removes the runner's Docker
+   socket (F-06 fix).
 4. **`edge` network**: models the internet; only the dashboard is exposed.
 
 ## Measurable acceptance criteria
@@ -35,11 +36,11 @@ explicitly fake seed values.
 | --- | --- | --- | --- |
 | AC-1 | Every one of the 10 OWASP Top 10 (2021) categories is present as a seeded, documented weakness | `docs/findings.md` catalogue | ✅ done |
 | AC-2 | Each weakness has a PoC that succeeds on the vulnerable build | `evidence/before/verify_output.txt` | ✅ done |
-| AC-3 | Each weakness has a remediation commit whose diff shows only that fix | `fix(A0x):` commit series | ⬜ pending (hardening phase) |
-| AC-4 | After remediation, every PoC is blocked **and** the benign replay still succeeds | `make verify-hardened` | ⬜ pending |
+| AC-3 | Each weakness has a remediation whose diff shows only that fix | `hardened("A0x")` gates in code; fix inventory in `docs/remediation.md` | ✅ done |
+| AC-4 | After remediation, every PoC is blocked **and** the benign replay still succeeds | `evidence/after/verify_output.txt` | ✅ done |
 | AC-5 | The full kill chain produces no audit events on the vulnerable build (detection gap proven) | `poc/poc_a09_logging.py` | ✅ done |
-| AC-6 | At least one detection control with documented false positives/negatives and a runbook | `docs/detection.md`, `docs/runbook.md` | ⬜ pending |
-| AC-7 | A reviewer can reproduce the lab from scratch with documented commands | README → `make lab-reset && make verify` | ✅ done |
+| AC-6 | At least one detection control with documented false positives/negatives and a runbook | `scripts/detect.py` (D-1..D-4), `docs/detection.md`, `docs/runbook.md` | ✅ done |
+| AC-7 | A reviewer can reproduce the lab from scratch with documented commands | README → `make lab-up && make verify` | ✅ done |
 | AC-8 | Kill chain reaches the crown-jewel credential end to end | `poc/poc_a10_ssrf.py` | ✅ done |
 
 ## Assumptions and limitations

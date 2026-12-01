@@ -19,9 +19,11 @@ curl -sS -X PUT --data-binary "@$STAGE/poisoned.tar.gz" \
 echo
 
 echo "== PoC A08: register and confirm the poisoned digest is now canonical =="
-curl -sS -X POST -H 'X-API-Key: dev-alice-key-7734' \
+RESULT=$(curl -sS -X POST -H 'X-API-Key: dev-alice-key-7734' \
     -H 'Content-Type: application/json' \
     -d '{"name": "deploy-runner-utils"}' \
-    http://127.0.0.1:8080/api/plugins
-echo
-echo "PoC A08: unsigned tarball accepted and digest recorded: SUCCESS"
+    http://127.0.0.1:8080/api/plugins)
+echo "$RESULT"
+echo "$RESULT" | grep -q '"sha256"' \
+    && echo "PoC A08: unsigned tarball accepted and digest recorded: SUCCESS" \
+    || { echo "PoC A08: registration refused (hardened)"; exit 1; }

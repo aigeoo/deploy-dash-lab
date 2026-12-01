@@ -21,7 +21,7 @@ import sys, pathlib
 sys.path.insert(0, "/app")
 from runner import download_plugin, extract_plugin
 
-tarball = download_plugin("deploy-runner-utils.tar.gz")
+tarball, _ = download_plugin("deploy-runner-utils.tar.gz")
 extracted = extract_plugin(tarball, pathlib.Path("/tmp/plugins/deploy-runner-utils"))
 print("members written:", extracted)
 leak = pathlib.Path("/pwned/host-pwned.txt")

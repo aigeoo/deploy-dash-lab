@@ -44,6 +44,10 @@ Evidence directory: `evidence/before/` (vulnerable build),
   including `deploy-runner-utils`, the bare name prod pipelines resolve.
   There is no per-team namespace and no privilege distinction between
   registering for your own project and shadowing a prod dependency.
+- **Why registration alone redirects prod**: pipelines resolve plugin
+  references by bare name *at run time* (lazy resolution), not by a digest
+  pinned in the pipeline config, so the newest registration under a name wins
+  immediately.
 - **Conditions**: any dev account (`alice`).
 - **Evidence**: `poc/poc_a01_access_control.sh` - dev-registered plugin replaces
   the seed plugin as the resolution result.

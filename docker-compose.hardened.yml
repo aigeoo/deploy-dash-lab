@@ -1,0 +1,30 @@
+name: deploy-dash-lab
+
+services:
+  dashboard:
+    environment:
+      HARDENED: "1"
+      HARDENED_SKIP: ${HARDENED_SKIP:-}
+      MIRROR_TOKEN: mirror-token-hardened-9931
+      VAULT_KEY: vault-key-hardened-7742
+      RUNNER_NODE_KEY: node-key-hardened-5560
+  runner:
+    environment:
+      HARDENED: "1"
+      HARDENED_SKIP: ${HARDENED_SKIP:-}
+      MIRROR_TOKEN: mirror-token-hardened-9931
+      RUNNER_NODE_KEY: node-key-hardened-5560
+    volumes: !override
+      - shared-logs:/var/log/app
+  mirror:
+    environment:
+      HARDENED: "1"
+      MIRROR_TOKEN: mirror-token-hardened-9931
+  metadata:
+    networks: !override
+      controlplane:
+        aliases:
+          - metadata.internal
+
+networks:
+  controlplane:

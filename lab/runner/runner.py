@@ -1,27 +1,31 @@
 """Build runner.
 
-Executes deploys by downloading a plugin tarball from the internal mirror and
-running its hook. Contains the runner-side halves of the seeded flaws:
-
-- VULN(A06): path-traversal (Zip-Slip) extraction of plugin tarballs.
-- VULN(A05): the container runs with the host Docker socket mounted, so the
-  traversal write into /var/run/... or a mounted path escalates to the host.
+Downloads a plugin tarball from the mirror, verifies its integrity, extracts
+it and runs its hook. Behaviour is controlled by HARDENED / HARDENED_SKIP so
+each finding's fix can be exercised (or isolated) independently.
 """
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+import json
 import os
 import pathlib
 import subprocess
 import sys
 import tarfile
-import time
+import urllib.error
 import urllib.request
 
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "http://dashboard:8080")
 MIRROR_URL = os.environ.get("MIRROR_URL", "http://mirror:8081")
 SERVICE_TOKEN = os.environ.get("RUNNER_SERVICE_TOKEN", "svc-ci-static-token-0001")
+NODE_KEY = os.environ.get("RUNNER_NODE_KEY", "")
+MIRROR_TOKEN = os.environ.get("MIRROR_TOKEN", "")
+
+HARDENED = os.environ.get("HARDENED") == "1"
+HARDENED_SKIP = {s for s in os.environ.get("HARDENED_SKIP", "").split(",") if s}
 PLUGIN_DIR = pathlib.Path("/tmp/plugins")
 
 
@@ -29,41 +33,53 @@ def log(msg: str) -> None:
     print(f"[runner] {msg}", flush=True)
 
 
-def runner_get(path: str) -> dict:
+def hardened(fix_id: str) -> bool:
+    return HARDENED and fix_id not in HARDENED_SKIP
+
+
+def runner_token() -> str:
+    if not hardened("A07"):
+        return SERVICE_TOKEN
     req = urllib.request.Request(
-        f"{DASHBOARD_URL}{path}", headers={"X-Runner-Token": SERVICE_TOKEN}
+        f"{DASHBOARD_URL}/api/auth/token",
+        data=json.dumps({"node_key": NODE_KEY}).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST",
     )
-    import json
-
     with urllib.request.urlopen(req, timeout=10) as resp:
-        return json.load(resp)
+        return json.load(resp)["token"]
 
 
-def download_plugin(mirror_path: str) -> pathlib.Path:
+def api_headers(token: str) -> dict:
+    return {"X-Runner-Token": token, "Content-Type": "application/json"}
+
+
+def download_plugin(mirror_path: str) -> tuple[pathlib.Path, str]:
+    headers = {}
+    if hardened("A08"):
+        headers["X-Mirror-Token"] = MIRROR_TOKEN
     url = f"{MIRROR_URL}/fetch?path={mirror_path}"
     log(f"fetching plugin from {url}")
-    with urllib.request.urlopen(url, timeout=10) as resp:
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=10) as resp:
         blob = resp.read()
     PLUGIN_DIR.mkdir(parents=True, exist_ok=True)
     target = PLUGIN_DIR / pathlib.Path(mirror_path).name
     target.write_bytes(blob)
     log(f"downloaded {len(blob)} bytes -> {target}")
-    return target
+    return target, hashlib.sha256(blob).hexdigest()
 
 
 def extract_plugin(tarball: pathlib.Path, dest: pathlib.Path) -> list[str]:
-    """Extract a plugin tarball.
-
-    VULN(A06): member names are trusted. A member named
-    `../../.ssh/authorized_keys`-style path (here: `../../../host-pwned` is
-    what the PoC uses, landing inside a bind-mounted path) is written outside
-    `dest`. This is the classic Zip-Slip flaw; the real-world equivalent is
-    CVE-2024-xxxx-class archive traversal in unpack helpers.
-    """
     dest.mkdir(parents=True, exist_ok=True)
     extracted: list[str] = []
     with tarfile.open(tarball, "r:gz") as tar:
         for member in tar.getmembers():
+            if hardened("A06"):
+                resolved = (dest / member.name).resolve()
+                if not str(resolved).startswith(str(dest.resolve()) + os.sep):
+                    log(f"rejected traversal member {member.name!r}")
+                    raise ValueError(f"path traversal in member {member.name!r}")
             target = dest / member.name
             if member.isfile():
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -85,19 +101,36 @@ def execute_plugin_hook(plugin_name: str) -> int:
     return 0
 
 
+def fetch_plugin_record(name: str, token: str) -> dict:
+    req = urllib.request.Request(
+        f"{DASHBOARD_URL}/api/runner/resolve/{name}", headers=api_headers(token)
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.load(resp)
+
+
 def run_deploy(deploy_id: int, artifact: str) -> int:
-    prep = runner_get(f"/api/runner/resolve/{artifact}")
+    token = runner_token()
+    prep = fetch_plugin_record(artifact, token)
     plugin_name = prep["plugin"]
-    tarball = download_plugin(f"/plugins/{plugin_name}.tar.gz")
+    tarball, actual_sha = download_plugin(prep["mirror_path"])
+
+    expected_sha = prep.get("sha256")
+    if hardened("A08") and expected_sha:
+        if not hmac.compare_digest(actual_sha, expected_sha):
+            log(
+                f"digest mismatch: expected {expected_sha}, got {actual_sha};"
+                " aborting deploy"
+            )
+            return 3
+        log(f"digest verified: {actual_sha[:12]}")
     extract_plugin(tarball, PLUGIN_DIR / plugin_name)
     rc = execute_plugin_hook(plugin_name)
-
-    import json
 
     req = urllib.request.Request(
         f"{DASHBOARD_URL}/api/runner/execute",
         data=json.dumps({"deploy_id": deploy_id}).encode(),
-        headers={"X-Runner-Token": SERVICE_TOKEN, "Content-Type": "application/json"},
+        headers=api_headers(token),
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=10) as resp:

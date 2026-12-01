@@ -1,41 +1,36 @@
-# Remediation Plan (hardening phase)
+# Remediation Plan
 
-One commit per OWASP category. Each commit must:
+Status: **complete**. Each fix is gated by `hardened("A0x")` in the service
+code, activated by `HARDENED=1` (via `docker-compose.hardened.yml`), and
+individually isolable for defence-in-depth testing via
+`HARDENED_SKIP=A0x,A0y`.
 
-1. change only the code that implements that control,
-2. keep `benign/replay.sh` green,
-3. flip the matching PoC from "succeeds" to "blocked",
-4. be verified with `python3 tests/verify.py --profile hardened`.
+Verified with:
 
-This file is filled in as the remediation commits land; AC-3/AC-4 in
-`docs/acceptance.md` track completion.
+- `make lab-reset && python3 tests/verify.py --profile vulnerable`
+  (10/10 PoCs exploit, benign green)
+- `make lab-reset-hardened && python3 tests/verify.py --profile hardened`
+  (10/10 PoCs blocked, benign green)
+- `make demo` - prints the full before/after scoreboard
 
 ## Status
 
-| Finding | Control | Commit | PoC blocked | Benign green |
-| --- | --- | --- | --- | --- |
-| F-01 (A07) | Per-identity expiring runner tokens with rotation | ⬜ | ⬜ | ⬜ |
-| F-02 (A02) | Keyring-based vault; key separated from data; AEAD instead of ECB | ⬜ | ⬜ | ⬜ |
-| F-03 (A01) | Team-namespaced plugin registry + role check | ⬜ | ⬜ | ⬜ |
-| F-04 (A08) | Digest pinning at registration; mirror fetch verifies digest; HTTPS+token | ⬜ | ⬜ | ⬜ |
-| F-05 (A06) | Member-path validation in extraction (reject `..` and absolute) | ⬜ | ⬜ | ⬜ |
-| F-06 (A05) | Remove Docker socket mount; gate `/admin/env` behind lead auth | ⬜ | ⬜ | ⬜ |
-| F-07 (A03) | Parameterized log path allowlist; no shell interpolation | ⬜ | ⬜ | ⬜ |
-| F-08 (A04) | Approval keyed to deploy record, single-use, not name-scoped | ⬜ | ⬜ | ⬜ |
-| F-09 (A10) | Egress allowlist: runner cannot reach `metadata.internal` | ⬜ | ⬜ | ⬜ |
-| F-10 (A09) | Mandatory audit catalogue (`plugin.registered`, `plugin.digest_changed`, approval actor) + D-1..D-4 alerts | ⬜ | ⬜ | ⬜ |
+| Finding | Control | PoC blocked | Benign green |
+| --- | --- | --- | --- |
+| F-01 (A07) | Per-node short-TTL runner tokens (`/api/auth/token`, 5 min expiry, revocable by node-key rotation); static seed token rejected | ✅ | ✅ |
+| F-02 (A02) | Vault re-encrypted with per-blob nonce + HMAC-SHA256 keystream (AEAD-equivalent), key injected via env (`VAULT_KEY`), never in source | ✅ | ✅ |
+| F-03 (A01) | Team-namespaced registry (`team/name`), cross-team registration refused; prod resolves via pinned alias `platform/deploy-runner-utils` | ✅ | ✅ |
+| F-04 (A08) | Mirror requires bearer token for fetch/upload; digest pinned at registration and re-verified at fetch time in the runner | ✅ | ✅ |
+| F-05 (A06) | Extraction rejects members resolving outside the plugin dir (Zip-Slip guard) | ✅ | ✅ |
+| F-06 (A05) | Docker socket mount removed in `docker-compose.hardened.yml`; `/admin/env` requires lead role | ✅ | ✅ |
+| F-07 (A03) | Log path allowlist `[A-Za-z0-9._-]+`, `tail` invoked without a shell | ✅ | ✅ |
+| F-08 (A04) | Stale-approval rescue path removed: only a direct `approved` state executes; denials audited | ✅ | ✅ |
+| F-09 (A10) | Metadata service moved to isolated `controlplane` network unreachable from the runner | ✅ | ✅ |
+| F-10 (A09) | Mandatory audit catalogue: `plugin.registered`, `plugin.digest_changed`, `deploy.execute_denied`; rules D-1..D-4 in `scripts/detect.py` | ✅ | ✅ |
 
-## Order of work
+## Defence-in-depth note
 
-Remediation follows detection-dependency order rather than chain order:
-
-1. **F-10 (A09) first** - audit events are the substrate every other
-   detection rule reads.
-2. F-03 + F-04 - registry namespacing and digest pinning cut the chain's
-   entry half.
-3. F-05 + F-07 - extraction validation and shell-free log access cut the
-   execution half.
-4. F-08 - approval redesign closes the prod push.
-5. F-06 + F-09 - infrastructure hardening (socket, egress).
-6. F-01 + F-02 - credential hygiene last, since every earlier control
-   reduces how much the token/vault keys can be abused in the interim.
+Fixes compose: on the hardened build the A09 PoC fails *at registration*
+(F-03's namespace check), and the audit trail plus D-2 digest-change alerting
+catch any swap that does occur. Isolating single fixes with `HARDENED_SKIP`
+shows each control catching the chain independently.
