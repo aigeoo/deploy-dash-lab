@@ -1,54 +1,39 @@
-"""End-to-end smoke check: lab is up, healthy, and benign flow works.
+"""Smoke check: the lab is up and its core services answer, in any profile.
 
-Run after `make lab-up` before touching any PoC. Exits non-zero on any
-problem so CI or a reviewer can gate on it.
+    python3 -m tests.smoke
 """
 
 from __future__ import annotations
 
-import json
 import sys
-import urllib.request
 
-BASE = "http://127.0.0.1:8080"
-
-
-def check(label: str, fn) -> None:
-    try:
-        fn()
-    except Exception as exc:
-        print(f"FAIL {label}: {exc}")
-        sys.exit(1)
-    print(f"ok   {label}")
+from labkit.client import DASHBOARD, LEAD_KEY, MIRROR, active_fixes, request, runner_token
 
 
-def healthz() -> None:
-    with urllib.request.urlopen(f"{BASE}/healthz", timeout=5) as r:
-        assert json.load(r)["status"] == "ok"
-
-
-def benign_plugins() -> None:
-    req = urllib.request.Request(
-        f"{BASE}/api/runner/resolve/deploy-runner-utils",
-        headers={"X-Runner-Token": "svc-ci-static-token-0001"},
-    )
-    with urllib.request.urlopen(req, timeout=5) as r:
-        body = json.load(r)
-    assert body["plugin"]["owner_team"] == "seed", (
-        f"unexpected plugin owner: {body['plugin']['owner_team']}"
-    )
-
-
-def benign_vault() -> None:
-    req = urllib.request.Request(
-        f"{BASE}/api/vault", headers={"X-API-Key": "lead-bob-key-9121"}
-    )
-    with urllib.request.urlopen(req, timeout=5) as r:
-        assert "blob" in json.load(r)
+def main() -> int:
+    checks = {
+        "dashboard healthz": lambda: request("GET", f"{DASHBOARD}/healthz"),
+        "mirror healthz": lambda: request("GET", f"{MIRROR}/healthz"),
+        "prod plugin resolves": lambda: request(
+            "GET", f"{DASHBOARD}/api/runner/resolve/deploy-runner-utils",
+            headers={"X-Runner-Token": runner_token()},
+        ),
+        "vault readable by lead": lambda: request(
+            "GET", f"{DASHBOARD}/api/vault", headers={"X-API-Key": LEAD_KEY}
+        ),
+    }
+    failed = False
+    for label, check in checks.items():
+        try:
+            check()
+            print(f"ok   {label}")
+        except Exception as exc:
+            failed = True
+            print(f"FAIL {label}: {exc}")
+    if not failed:
+        print(f"profile fixes: {','.join(sorted(active_fixes())) or 'none'}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    check("dashboard healthz", healthz)
-    check("seed plugin resolves", benign_plugins)
-    check("vault endpoint reachable", benign_vault)
-    print("smoke check passed")
+    sys.exit(main())

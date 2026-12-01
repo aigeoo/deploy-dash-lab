@@ -1,7 +1,7 @@
 """PoC A04: Insecure design - stale-approval rescue path.
 
 The /api/runner/execute endpoint adopts any approval of the *same artifact
-name* made within the last 24h, even if this specific proposal was never
+name* made within the last 48h, even if this specific proposal was never
 approved. A poisoned artifact reusing a legit artifact's name therefore sails
 through "approval" without any human decision. The seed data ships one
 historical approval of `payments-service:1.4.2` to make this deterministic.

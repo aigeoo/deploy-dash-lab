@@ -27,9 +27,13 @@ print("PoC A10: SSRF from runner to metadata service succeeded")
 def main() -> None:
     out = subprocess.run(
         ["docker", "compose", "exec", "-T", "runner", "python3", "-c", SCRIPT],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=False,
     )
     print(out.stdout)
+    if out.returncode != 0:
+        reason = (out.stderr.strip().splitlines() or ["unknown error"])[-1]
+        print(f"PoC A10: metadata service not reachable from runner (blocked): {reason}")
+        raise SystemExit(1)
     print("PoC A10: flat network + SSRF from runner to metadata: SUCCESS")
 
 

@@ -15,7 +15,13 @@ import urllib.request
 BASE = "http://127.0.0.1:8080"
 DEV_KEY = "dev-alice-key-7734"
 RUNNER_TOKEN = "svc-ci-static-token-0001"
-REPO = "https://github.com/example/deploy-dash-lab"
+# Events that would let an investigator reconstruct the chain.
+TRAIL_EVENTS = {
+    "plugin.registered",
+    "plugin.register_denied",
+    "plugin.digest_changed",
+    "deploy.execute_denied",
+}
 
 
 def api(method: str, path: str, body: dict | None = None, **headers: str) -> tuple[int, dict]:
@@ -62,20 +68,11 @@ def main() -> None:
         print(f"  - {e['event_type']} by {e['actor']}: {e['detail']}")
 
     types = {e["event_type"] for e in new}
-    plugin_events = types & {"plugin.registered", "plugin.digest_changed"}
-    if plugin_events:
-        print(f"PoC A09: plugin events {sorted(plugin_events)} ARE logged - trail exists")
+    trail = types & TRAIL_EVENTS
+    if trail:
+        print(f"PoC A09: chain is visible in the audit log via {sorted(trail)} (blocked)")
         raise SystemExit(1)
-    registration_result = api(
-        "POST", "/api/plugins", {"name": "deploy-runner-utils"},
-        **{"X-API-Key": DEV_KEY},
-    )
-    if registration_result[0] in (400, 403):
-        print("PoC A09: registration itself refused by access control (chained fix);"
-              " the logging fix is covered by plugin.registered in other runs")
-        raise SystemExit(1)
-    missing = {"plugin.registered", "plugin.digest_changed"} - types
-    print(f"PoC A09: no audit events for {sorted(missing)} - chain left no trail: SUCCESS")
+    print(f"PoC A09: none of {sorted(TRAIL_EVENTS)} logged - chain left no trail: SUCCESS")
 
 
 if __name__ == "__main__":
