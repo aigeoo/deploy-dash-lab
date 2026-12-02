@@ -52,6 +52,5 @@ evidence:  ## Regenerate evidence/ from clean runs (~8 min).
 demo:  ## Before/after scoreboard from fresh runs (~5 min).
 	$(PY) -m scripts.demo
 
-lint:  ## Byte-compile all Python and shellcheck the PoCs if available.
+lint:  ## Byte-compile all Python in the project.
 	$(PY) -m compileall -q lab labkit benign tests scripts poc
-	@command -v shellcheck >/dev/null && shellcheck poc/*.sh scripts/*.sh || echo "shellcheck not installed; skipped"

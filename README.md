@@ -86,7 +86,7 @@ generates `.env` with random secrets. For manual exploration:
 python3 -m labkit.lab up none      # vulnerable; or: all, or a list such as A03,A07
 make smoke                         # services answer
 make benign                        # legitimate workflows
-bash poc/poc_a01_access_control.sh # any single PoC
+python3 poc/poc_a01_access_control.py  # any single PoC
 make detect                        # current alerts
 make audit                         # audit log as JSON lines
 ```

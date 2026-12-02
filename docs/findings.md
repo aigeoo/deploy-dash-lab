@@ -34,7 +34,7 @@ The table in `evidence/SUMMARY.md` shows all three.
   committed in `lab/runner/seeds.env`.
 - **Conditions**: read access to the repository, or to any log or script that
   contains the token.
-- **Evidence**: `poc/poc_a07_auth.sh`; the token is accepted by
+- **Evidence**: `poc/poc_a07_auth.py`; the token is accepted by
   `/api/runner/logs` and `/api/runner/resolve`.
 - **Impact**: a permanent runner identity, which is the pivot for F-07 and F-08.
 - **Fix**: the runner exchanges a node key (from the git-ignored `.env`) at
@@ -67,7 +67,7 @@ The table in `evidence/SUMMARY.md` shows all three.
   exact-name match over the curated alias, so registering the bare name
   `deploy-runner-utils` redirects the prod pipeline.
 - **Conditions**: any developer account (`alice`).
-- **Evidence**: `poc/poc_a01_access_control.sh`; resolution returns a plugin
+- **Evidence**: `poc/poc_a01_access_control.py`; resolution returns a plugin
   owned by `team-alpha`.
 - **Impact**: the attacker chooses the code the runner executes.
 - **Fix**: names must be `team/name` in the caller's own namespace, and
@@ -82,7 +82,7 @@ The table in `evidence/SUMMARY.md` shows all three.
 - **Weakness**: anyone on the network can overwrite tarballs on the mirror,
   and the runner executes whatever bytes it downloads.
 - **Conditions**: network reach to the mirror.
-- **Evidence**: `poc/poc_a08_integrity.sh`; a poisoned tarball is uploaded
+- **Evidence**: `poc/poc_a08_integrity.py`; a poisoned tarball is uploaded
   and its digest becomes the pinned one.
 - **Impact**: arbitrary code execution in the runner during deploys.
 - **Fix**:
@@ -103,7 +103,7 @@ The table in `evidence/SUMMARY.md` shows all three.
   `../../../pwned/host-pwned.txt` is written outside the plugin directory.
   This models the archive path-traversal class rather than one specific CVE.
 - **Conditions**: control of a tarball's contents (F-04).
-- **Evidence**: `poc/poc_a06_component.sh`; the file appears at `/pwned/`.
+- **Evidence**: `poc/poc_a06_component.py`; the file appears at `/pwned/`.
 - **Impact**: arbitrary file writes inside the runner, which combine with F-06.
 - **Fix**: every member is validated (regular files and directories only,
   resolved path inside the destination), then extracted with tarfile's
@@ -118,7 +118,7 @@ The table in `evidence/SUMMARY.md` shows all three.
 - **Weakness**: the runner mounts the host's `/var/run/docker.sock`, and
   `/admin/env` is unauthenticated.
 - **Conditions**: code execution in the runner (F-05, F-04).
-- **Evidence**: `poc/poc_a05_misconfig.sh`; the host daemon answers `_ping`
+- **Evidence**: `poc/poc_a05_misconfig.py`; the host daemon answers `_ping`
   from inside the runner.
 - **Impact**: container escape becomes control of the host.
 - **Fix**: `compose/fix-a05.yml` removes the mount, and `/admin/env` requires

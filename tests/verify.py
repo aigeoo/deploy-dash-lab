@@ -34,12 +34,12 @@ class Finding:
 
 
 FINDINGS: tuple[Finding, ...] = (
-    Finding("F-01", "A07", "static runner token", "poc/poc_a07_auth.sh"),
+    Finding("F-01", "A07", "static runner token", "poc/poc_a07_auth.py"),
     Finding("F-02", "A02", "ECB vault blob, key in image", "poc/poc_a02_crypto.py"),
-    Finding("F-03", "A01", "plugin name shadowing", "poc/poc_a01_access_control.sh"),
-    Finding("F-04", "A08", "unsigned tarball swap", "poc/poc_a08_integrity.sh"),
-    Finding("F-05", "A06", "Zip-Slip extraction", "poc/poc_a06_component.sh"),
-    Finding("F-06", "A05", "Docker socket + debug endpoint", "poc/poc_a05_misconfig.sh"),
+    Finding("F-03", "A01", "plugin name shadowing", "poc/poc_a01_access_control.py"),
+    Finding("F-04", "A08", "unsigned tarball swap", "poc/poc_a08_integrity.py"),
+    Finding("F-05", "A06", "Zip-Slip extraction", "poc/poc_a06_component.py"),
+    Finding("F-06", "A05", "Docker socket + debug endpoint", "poc/poc_a05_misconfig.py"),
     Finding("F-07", "A03", "shell injection in log path", "poc/poc_a03_injection.py"),
     Finding("F-08", "A04", "stale-approval rescue", "poc/poc_a04_design.py"),
     Finding("F-09", "A10", "runner reaches metadata service", "poc/poc_a10_ssrf.py"),
@@ -71,8 +71,7 @@ def run(cmd: list[str]) -> tuple[bool, str]:
 
 
 def run_poc(finding: Finding) -> tuple[bool, str]:
-    interpreter = "bash" if finding.poc.endswith(".sh") else "python3"
-    return run([interpreter, finding.poc])
+    return run(["python3", finding.poc])
 
 
 def last_line(output: str) -> str:

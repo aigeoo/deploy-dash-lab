@@ -31,8 +31,8 @@ from scripts.detect import RULES, current_alerts
 
 # PoC script -> rules that should fire when it runs.
 ATTACKS: dict[str, set[str]] = {
-    "poc/poc_a01_access_control.sh": {"D-1"},
-    "poc/poc_a08_integrity.sh": {"D-1", "D-2"},
+    "poc/poc_a01_access_control.py": {"D-1"},
+    "poc/poc_a08_integrity.py": {"D-1", "D-2"},
     "poc/poc_a04_design.py": {"D-3"},
     "poc/poc_a10_ssrf.py": {"D-4"},
 }
@@ -52,8 +52,7 @@ def new_alert_rules(seen: set[str]) -> list[str]:
 
 
 def run_poc(path: str) -> None:
-    interpreter = "bash" if path.endswith(".sh") else "python3"
-    subprocess.run([interpreter, path], cwd=REPO, capture_output=True, check=False, timeout=300)
+    subprocess.run(["python3", path], cwd=REPO, capture_output=True, check=False, timeout=300)
 
 
 def measure(benign_iterations: int, rounds: int) -> dict:
