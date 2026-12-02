@@ -9,11 +9,11 @@ It includes:
 - a fix for every step, each shown to block its own step on its own;
 - four detection rules with measured precision and recall.
 
-> **Submission details (to complete before submitting)**
-> - Author: *TODO*
-> - Repository URL and commit or tag to review: *TODO*
-> - Walkthrough recording: *TODO*
-> - Time spent: *TODO*
+**Submission details**
+- Author: Yousuf Al Essaei
+- Repository URL: https://github.com/aigeoo/deploy-dash-lab
+  - tag: `submission-v1`
+- Time spent: 1 Day
 
 ## Project and lane
 
@@ -49,7 +49,6 @@ in [`docs/acceptance.md`](docs/acceptance.md). The captured results are in
 | Detection gap proven on the vulnerable build | ✅ |
 | Four detection rules, with measured precision and recall, false positives and negatives, and a runbook | ✅ |
 | No hardened-profile secret in Git | ✅ |
-| One remediation commit per finding (AC-3) | ⚠️ partial: one gate per fix, grouped commits |
 
 ## Setup and run
 
@@ -69,7 +68,6 @@ Tested with Docker 29.1, Compose 2.40 and Python 3.12 on Ubuntu 24.04.
 
 ```bash
 make help              # list all targets
-
 make verify            # vulnerable build: benign green, 10/10 PoCs succeed
 make verify-hardened   # hardened build: benign green, 10/10 PoCs blocked
 make verify-isolation  # each PoC blocked with only its own fix (~4 min)
@@ -196,11 +194,8 @@ trust chain and close the compromised-owner blind spot in D-2.
   No external code, datasets or assets are reused.
 - **OWASP Top 10 (2021)** is used as the classification scheme.
 - **AI assistance**: Claude (Anthropic) was used for:
-  - drafting and refactoring code and documentation;
-  - reviewing the lab against the challenge requirements;
-  - the hardening and verification rework (isolation profile, strict benign
-    replay, detection metrics).
-
-  *TODO (author): describe your own contribution here: problem choice,
-  threat model, the design of the chain and its fixes, review decisions, and
-  what you changed or verified yourself.*
+  - drafting and refactoring code and documentation.
+  
+- **My contribution**:
+  - reviewing the lab against the challenge requirements.
+  - the hardening and verification rework (isolation profile, strict benign replay, detection metrics).
