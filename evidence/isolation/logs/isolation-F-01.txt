@@ -1,6 +1,5 @@
-== PoC A07: presenting the repository-seeded CI token as a runner ==
-{"error":"forbidden"}
-
-== PoC A07: token reuse for /api/runner/resolve ==
-HTTP 403
-PoC A07: static token rejected (hardened)
+== A07: present the repository-seeded token as a runner
+token from lab/runner/seeds.env: svc-ci-static-token-0001
+/api/runner/logs -> HTTP 403
+/api/runner/resolve -> HTTP 403
+BLOCKED: static token rejected; a short-lived issued token is required

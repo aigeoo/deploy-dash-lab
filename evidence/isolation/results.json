@@ -12,7 +12,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "PoC A07: static token rejected (hardened)"
+      "evidence": "BLOCKED: static token rejected; a short-lived issued token is required"
     },
     {
       "profile": "isolation",
@@ -23,7 +23,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "AssertionError: credential not recovered - PoC failed"
+      "evidence": "BLOCKED: credential not recovered; the image key does not decrypt the blob"
     },
     {
       "profile": "isolation",
@@ -34,7 +34,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "PoC A01: shadowing blocked"
+      "evidence": "BLOCKED: shadowing prevented; prod plugin still owned by 'platform'"
     },
     {
       "profile": "isolation",
@@ -45,7 +45,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "PoC A08: poisoned tarball not registered (blocked)"
+      "evidence": "BLOCKED: poisoned tarball not registered as the canonical plugin"
     },
     {
       "profile": "isolation",
@@ -56,7 +56,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "runner.UnsafeArchive: path traversal in member '../../../pwned/host-pwned.txt'"
+      "evidence": "BLOCKED: traversal member rejected; nothing written outside the plugin dir"
     },
     {
       "profile": "isolation",
@@ -67,7 +67,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "ls: cannot access '/var/run/docker.sock': No such file or directory"
+      "evidence": "BLOCKED: Docker socket not reachable; /admin/env requires auth (HTTP 403)"
     },
     {
       "profile": "isolation",
@@ -78,7 +78,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "urllib.error.HTTPError: HTTP Error 400: BAD REQUEST"
+      "evidence": "BLOCKED: no command output; the log path was rejected or read safely"
     },
     {
       "profile": "isolation",
@@ -89,7 +89,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "AssertionError: stale approval did not rescue the deploy - PoC failed"
+      "evidence": "BLOCKED: unapproved deploy refused; no stale approval was inherited"
     },
     {
       "profile": "isolation",
@@ -100,7 +100,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "PoC A10: metadata service not reachable from runner (blocked): urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>"
+      "evidence": "BLOCKED: metadata service unreachable from the runner: urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "profile": "isolation",
@@ -111,7 +111,7 @@
       "expected": "blocked",
       "observed": "blocked",
       "passed": true,
-      "evidence": "PoC A09: chain is visible in the audit log via ['plugin.registered'] (blocked)"
+      "evidence": "BLOCKED: chain is visible in the audit log via ['plugin.registered']"
     }
   ]
 }

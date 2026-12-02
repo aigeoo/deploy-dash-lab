@@ -1,6 +1,6 @@
-== PoC A08: push poisoned tarball to mirror over plain HTTP ==
-{"bytes":226,"stored":"deploy-runner-utils.tar.gz"}
-
-== PoC A08: register and confirm the poisoned digest is now canonical ==
-{"registered":"deploy-runner-utils","sha256":"5bbca84ecba8099f93f863bf2d6c9422f02e86eb370c63ceb3fc8d9f05dda2b1"}
-PoC A08: poisoned tarball accepted and its digest pinned: SUCCESS
+== A08: push a poisoned tarball to the mirror
+mirror upload deploy-runner-utils.tar.gz: HTTP 201
+poisoned sha256: a83b05c61b5adcd88becba7e566f6f5c928c4b1c79c121963d8d4577ac4efa9a
+== A08: register it and read back the pinned digest
+register -> HTTP 201: {'registered': 'deploy-runner-utils', 'sha256': 'a83b05c61b5adcd88becba7e566f6f5c928c4b1c79c121963d8d4577ac4efa9a'}
+SUCCESS: poisoned tarball accepted and its digest pinned as canonical

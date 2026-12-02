@@ -1,6 +1,6 @@
 ok   deploy end to end: deploy 2 executed by runner; deploy 2: plugin platform/deploy-runner-utils (owner platform); digest verified e68f1b264af4
 ok   tail build log: runner read 583 bytes of app.log
 ok   read vault: lead read vault blob (aes-256-gcm)
-ok   publish team plugin: platform published platform/build-notifier sha256=0560d2a1e839
+ok   publish team plugin: platform published platform/build-notifier sha256=a36887de9fcb
 ok   resolve prod plugin: deploy-runner-utils resolves to platform/deploy-runner-utils (owner platform)
 benign replay passed

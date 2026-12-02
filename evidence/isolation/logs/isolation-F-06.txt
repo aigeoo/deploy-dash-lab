@@ -1,2 +1,5 @@
-== PoC A05: Docker socket visible from the runner container ==
-ls: cannot access '/var/run/docker.sock': No such file or directory
+== A05: reach the host Docker daemon from inside the runner
+runner -> docker.sock: ['FileNotFoundError: [Errno 2] No such file or directory']
+== A05: read the unauthenticated debug endpoint
+/admin/env (no auth) -> HTTP 403
+BLOCKED: Docker socket not reachable; /admin/env requires auth (HTTP 403)

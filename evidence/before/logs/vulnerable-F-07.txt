@@ -1,6 +1,7 @@
-injected payload: 'app.log; id; hostname'
-command output (first 300 chars):
-2026-12-01 20:17:04,726 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
-2026-12-01 20:17:04,729 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
-2026-12-01 20:17:05,058 INFO deploydash audit deploy.executed actor=svc-ci {"artif
-PoC A03: shell command injection via log path: SUCCESS
+== A03: request a build log with an injected command
+payload: 'app.log; id; hostname' -> HTTP 200
+response (first 300 chars):
+2026-12-02 04:07:13,295 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
+2026-12-02 04:07:13,299 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
+2026-12-02 04:07:13,615 INFO deploydash audit deploy.executed actor=svc-ci {"artif
+SUCCESS: injected command executed in the runner-facing endpoint

@@ -1,3 +1,5 @@
-proposed deploy 3 (status=201, status field: proposed)
-runner execute -> HTTP 200: {'status': 'executed'}
-PoC A04: unapproved deploy executed via stale-approval design flaw: SUCCESS
+== A04: propose an unapproved deploy of a recently approved artifact
+proposed deploy 3 (status=proposed)
+== A04: ask the runner to execute it without approval
+execute -> HTTP 200: {'status': 'executed'}
+SUCCESS: unapproved deploy executed via the stale-approval rescue path

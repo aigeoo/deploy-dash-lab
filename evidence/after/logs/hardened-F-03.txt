@@ -1,12 +1,6 @@
-== PoC A01: dev account registers prod plugin name ==
-<!doctype html>
-<html lang=en>
-<title>403 Forbidden</title>
-<h1>Forbidden</h1>
-<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
-
-{"error":"plugin names must be namespaced as team/name"}
-
-== PoC A01: what the runner would now execute for a prod deploy ==
-{"error":"forbidden"}
-PoC A01: shadowing blocked
+== A01: a dev uploads and registers the prod plugin name
+mirror upload deploy-runner-utils.tar.gz: HTTP 403
+register as dev -> HTTP 400: {'error': 'plugin names must be namespaced as team/name'}
+== A01: what the runner would resolve for a prod deploy
+resolve -> HTTP 403: {'error': 'forbidden'}
+BLOCKED: shadowing prevented; prod plugin still owned by None

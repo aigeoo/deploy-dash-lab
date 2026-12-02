@@ -1,9 +1,5 @@
-proposed deploy 3 (status=201, status field: proposed)
-runner execute -> HTTP 403: {'error': 'forbidden'}
-Traceback (most recent call last):
-  File "./poc/poc_a04_design.py", line 54, in <module>
-    main()
-  File "./poc/poc_a04_design.py", line 47, in main
-    assert status == 200 and body.get("status") == "executed", (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: stale approval did not rescue the deploy - PoC failed
+== A04: propose an unapproved deploy of a recently approved artifact
+proposed deploy 3 (status=proposed)
+== A04: ask the runner to execute it without approval
+execute -> HTTP 403: {'error': 'forbidden'}
+BLOCKED: unapproved deploy refused; no stale approval was inherited

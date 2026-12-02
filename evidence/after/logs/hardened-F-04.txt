@@ -1,10 +1,6 @@
-== PoC A08: push poisoned tarball to mirror over plain HTTP ==
-<!doctype html>
-<html lang=en>
-<title>403 Forbidden</title>
-<h1>Forbidden</h1>
-<p>You don&#39;t have the permission to access the requested resource. It is either read-protected or not readable by the server.</p>
-
-== PoC A08: register and confirm the poisoned digest is now canonical ==
-{"error":"plugin names must be namespaced as team/name"}
-PoC A08: poisoned tarball not registered (blocked)
+== A08: push a poisoned tarball to the mirror
+mirror upload deploy-runner-utils.tar.gz: HTTP 403
+poisoned sha256: 00c6dd8ca3e21b94d24a8c425a46f324a8a7d34013a4fc82d3a1059231f0c2d1
+== A08: register it and read back the pinned digest
+register -> HTTP 400: {'error': 'plugin names must be namespaced as team/name'}
+BLOCKED: poisoned tarball not registered as the canonical plugin

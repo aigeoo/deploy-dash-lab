@@ -1,4 +1,5 @@
-ciphertext: 252e392d423f252a2148415e5c796461
-distinct 8-byte blocks: 2/2 (ECB leaks equality)
-decrypted credential: 'AKIA-FAKE-123\x00\x00\x00'
-PoC A02: credential recovered from ECB blob: SUCCESS
+== A02: read the vault blob and recover it offline
+cipher reported by server: ecb-demo
+distinct 8-byte blocks: 2/2 (equality leaks under ECB)
+offline decryption with the image key: 'AKIA-FAKE-123\x00\x00\x00'
+SUCCESS: credential recovered from the vault blob with the baked-in key

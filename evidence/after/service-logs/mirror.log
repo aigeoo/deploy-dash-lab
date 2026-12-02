@@ -1,18 +1,18 @@
-[2026-12-01 20:17:08 +0000] [7] [INFO] Starting gunicorn 23.0.0
-[2026-12-01 20:17:08 +0000] [7] [INFO] Listening at: http://0.0.0.0:8081 (7)
-[2026-12-01 20:17:08 +0000] [7] [INFO] Using worker: sync
-[2026-12-01 20:17:08 +0000] [8] [INFO] Booting worker with pid: 8
-[2026-12-01 20:17:08 +0000] [9] [INFO] Booting worker with pid: 9
-127.0.0.1 - - [01/Dec/2026:20:17:11 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:17:14 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-172.19.0.4 - - [01/Dec/2026:20:17:16 +0000] "GET /fetch?path=deploy-runner-utils.tar.gz HTTP/1.1" 200 219 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:16 +0000] "PUT /upload/platform/build-notifier.tar.gz HTTP/1.1" 201 56 "-" "Python-urllib/3.12"
-172.19.0.3 - - [01/Dec/2026:20:17:16 +0000] "GET /fetch?path=platform/build-notifier.tar.gz HTTP/1.1" 200 159 "-" "Python-urllib/3.12"
-2026-12-01 20:17:16,741 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.19.0.1
-172.19.0.1 - - [01/Dec/2026:20:17:16 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "curl/8.5.0"
-2026-12-01 20:17:16,769 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.19.0.1
-172.19.0.1 - - [01/Dec/2026:20:17:16 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "curl/8.5.0"
-2026-12-01 20:17:16,791 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.19.0.1
-172.19.0.1 - - [01/Dec/2026:20:17:16 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "curl/8.5.0"
-172.19.0.4 - - [01/Dec/2026:20:17:16 +0000] "GET /fetch?path=deploy-runner-utils.tar.gz HTTP/1.1" 200 219 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:17:17 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+[2026-12-02 04:07:17 +0000] [8] [INFO] Starting gunicorn 23.0.0
+[2026-12-02 04:07:17 +0000] [8] [INFO] Listening at: http://0.0.0.0:8081 (8)
+[2026-12-02 04:07:17 +0000] [8] [INFO] Using worker: sync
+[2026-12-02 04:07:17 +0000] [9] [INFO] Booting worker with pid: 9
+[2026-12-02 04:07:17 +0000] [10] [INFO] Booting worker with pid: 10
+127.0.0.1 - - [02/Dec/2026:04:07:20 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:07:23 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+172.21.0.4 - - [02/Dec/2026:04:07:25 +0000] "GET /fetch?path=deploy-runner-utils.tar.gz HTTP/1.1" 200 219 "-" "Python-urllib/3.12"
+172.21.0.1 - - [02/Dec/2026:04:07:25 +0000] "PUT /upload/platform/build-notifier.tar.gz HTTP/1.1" 201 56 "-" "Python-urllib/3.12"
+172.21.0.3 - - [02/Dec/2026:04:07:25 +0000] "GET /fetch?path=platform/build-notifier.tar.gz HTTP/1.1" 200 160 "-" "Python-urllib/3.12"
+2026-12-02 04:07:25,521 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.21.0.1
+172.21.0.1 - - [02/Dec/2026:04:07:25 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "Python-urllib/3.12"
+2026-12-02 04:07:25,583 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.21.0.1
+172.21.0.1 - - [02/Dec/2026:04:07:25 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "Python-urllib/3.12"
+2026-12-02 04:07:25,643 WARNING mirror rejected PUT /upload/deploy-runner-utils.tar.gz from 172.21.0.1
+172.21.0.1 - - [02/Dec/2026:04:07:25 +0000] "PUT /upload/deploy-runner-utils.tar.gz HTTP/1.1" 403 213 "-" "Python-urllib/3.12"
+172.21.0.4 - - [02/Dec/2026:04:07:25 +0000] "GET /fetch?path=deploy-runner-utils.tar.gz HTTP/1.1" 200 219 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:07:26 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"

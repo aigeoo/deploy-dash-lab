@@ -1,20 +1,20 @@
-[2026-12-01 20:18:59 +0000] [7] [INFO] Starting gunicorn 23.0.0
-[2026-12-01 20:18:59 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
-[2026-12-01 20:18:59 +0000] [7] [INFO] Using worker: sync
-[2026-12-01 20:18:59 +0000] [8] [INFO] Booting worker with pid: 8
-127.0.0.1 - - [01/Dec/2026:20:19:02 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:19:05 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:19:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:19:11 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:19:14 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796156355}
-172.19.0.5 - - [01/Dec/2026:20:19:15 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
-{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796156356}
-172.19.0.5 - - [01/Dec/2026:20:19:16 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
-127.0.0.1 - - [01/Dec/2026:20:19:17 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
-{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796156357}
-172.19.0.5 - - [01/Dec/2026:20:19:17 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
-{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796156358}
-172.19.0.5 - - [01/Dec/2026:20:19:18 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
-{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796156359}
-172.19.0.5 - - [01/Dec/2026:20:19:19 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
+[2026-12-02 04:09:08 +0000] [7] [INFO] Starting gunicorn 23.0.0
+[2026-12-02 04:09:08 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
+[2026-12-02 04:09:08 +0000] [7] [INFO] Using worker: sync
+[2026-12-02 04:09:08 +0000] [8] [INFO] Booting worker with pid: 8
+127.0.0.1 - - [02/Dec/2026:04:09:11 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:09:14 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:09:17 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:09:20 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:09:23 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796184564}
+172.19.0.5 - - [02/Dec/2026:04:09:24 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
+{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796184565}
+172.19.0.5 - - [02/Dec/2026:04:09:25 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
+127.0.0.1 - - [02/Dec/2026:04:09:26 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796184566}
+172.19.0.5 - - [02/Dec/2026:04:09:26 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
+{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796184567}
+172.19.0.5 - - [02/Dec/2026:04:09:27 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"
+{"event": "metadata.credentials_request", "client": "172.19.0.5", "path": "/latest/meta-data/iam/security-credentials/deploy-runner-role", "authorized": true, "ts": 1796184568}
+172.19.0.5 - - [02/Dec/2026:04:09:28 +0000] "GET /latest/meta-data/iam/security-credentials/deploy-runner-role HTTP/1.1" 200 147 "-" "Python-urllib/3.12"

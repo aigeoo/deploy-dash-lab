@@ -1,8 +1,6 @@
-== PoC A01: dev account registers prod plugin name ==
-{"bytes":24,"stored":"deploy-runner-utils.tar.gz"}
-
-{"registered":"deploy-runner-utils","sha256":"97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01"}
-
-== PoC A01: what the runner would now execute for a prod deploy ==
-{"plugin":{"mirror_path":"deploy-runner-utils.tar.gz","name":"deploy-runner-utils","owner_team":"team-alpha","sha256":"97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01"}}
-PoC A01: prod plugin shadowed by a dev-registered plugin: SUCCESS
+== A01: a dev uploads and registers the prod plugin name
+mirror upload deploy-runner-utils.tar.gz: HTTP 201
+register as dev -> HTTP 201: {'registered': 'deploy-runner-utils', 'sha256': '97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01'}
+== A01: what the runner would resolve for a prod deploy
+resolve -> HTTP 200: {'plugin': {'mirror_path': 'deploy-runner-utils.tar.gz', 'name': 'deploy-runner-utils', 'owner_team': 'team-alpha', 'sha256': '97fe295b3e0e8dd1f4d9a1f17bbf69667cfa4fa023ab3f6f2d92b9bae0142b01'}}
+SUCCESS: prod plugin shadowed by a dev-registered plugin

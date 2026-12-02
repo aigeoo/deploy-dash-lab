@@ -1,40 +1,40 @@
-[2026-12-01 20:17:00 +0000] [7] [INFO] Starting gunicorn 23.0.0
-[2026-12-01 20:17:00 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
-[2026-12-01 20:17:00 +0000] [7] [INFO] Using worker: sync
-[2026-12-01 20:17:00 +0000] [8] [INFO] Booting worker with pid: 8
-[2026-12-01 20:17:00 +0000] [9] [INFO] Booting worker with pid: 9
-127.0.0.1 - - [01/Dec/2026:20:17:03 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:04 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
-2026-12-01 20:17:04,726 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
-172.19.0.1 - - [01/Dec/2026:20:17:04 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
-2026-12-01 20:17:04,729 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
-172.19.0.1 - - [01/Dec/2026:20:17:04 +0000] "POST /api/deploys/2/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
-172.19.0.5 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
-2026-12-01 20:17:05,058 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.3", "deploy_id": 2}
-172.19.0.5 - - [01/Dec/2026:20:17:05 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/deploys/2 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 376 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 376 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /admin/env HTTP/1.1" 200 440 "-" "curl/8.5.0"
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "GET /api/runner/logs?path=app.log%3B%20id%3B%20hostname HTTP/1.1" 200 430 "-" "Python-urllib/3.12"
-2026-12-01 20:17:05,733 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 3}
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
-2026-12-01 20:17:05,735 WARNING deploydash deploy 3 executed under approval of deploy 1
-2026-12-01 20:17:05,737 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.2", "deploy_id": 3}
-172.19.0.1 - - [01/Dec/2026:20:17:05 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
-172.19.0.1 - - [01/Dec/2026:20:17:06 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "Python-urllib/3.12"
-2026-12-01 20:17:06,075 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 4}
-172.19.0.1 - - [01/Dec/2026:20:17:06 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
-2026-12-01 20:17:06,077 WARNING deploydash deploy 4 executed under approval of deploy 1
-2026-12-01 20:17:06,079 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.2", "deploy_id": 4}
-172.19.0.1 - - [01/Dec/2026:20:17:06 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+[2026-12-02 04:07:09 +0000] [7] [INFO] Starting gunicorn 23.0.0
+[2026-12-02 04:07:09 +0000] [7] [INFO] Listening at: http://0.0.0.0:8080 (7)
+[2026-12-02 04:07:09 +0000] [7] [INFO] Using worker: sync
+[2026-12-02 04:07:09 +0000] [8] [INFO] Booting worker with pid: 8
+[2026-12-02 04:07:09 +0000] [9] [INFO] Booting worker with pid: 9
+127.0.0.1 - - [02/Dec/2026:04:07:12 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
+2026-12-02 04:07:13,295 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.3", "deploy_id": 2}
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-02 04:07:13,299 INFO deploydash audit deploy.approved actor=bob {"deploy_id": 2}
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "POST /api/deploys/2/approve HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.5 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+2026-12-02 04:07:13,615 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.3", "deploy_id": 2}
+172.19.0.5 - - [02/Dec/2026:04:07:13 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/deploys/2 HTTP/1.1" 200 191 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 376 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "POST /api/plugins HTTP/1.1" 201 117 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /healthz HTTP/1.1" 200 27 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/logs?path=app.log HTTP/1.1" 200 376 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 194 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/vault HTTP/1.1" 200 64 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "GET /api/runner/resolve/deploy-runner-utils HTTP/1.1" 200 187 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:13 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "GET /admin/env HTTP/1.1" 200 440 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "GET /api/runner/logs?path=app.log%3B%20id%3B%20hostname HTTP/1.1" 200 430 "-" "Python-urllib/3.12"
+2026-12-02 04:07:14,414 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 3}
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-02 04:07:14,416 WARNING deploydash deploy 3 executed under approval of deploy 1
+2026-12-02 04:07:14,418 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.2", "deploy_id": 3}
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "POST /api/plugins HTTP/1.1" 201 113 "-" "Python-urllib/3.12"
+2026-12-02 04:07:14,790 INFO deploydash audit deploy.proposed actor=alice {"artifact": "payments-service:1.4.2", "deploy_id": 4}
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "POST /api/deploys HTTP/1.1" 201 36 "-" "Python-urllib/3.12"
+2026-12-02 04:07:14,791 WARNING deploydash deploy 4 executed under approval of deploy 1
+2026-12-02 04:07:14,793 INFO deploydash audit deploy.executed actor=svc-ci {"artifact": "payments-service:1.4.2", "deploy_id": 4}
+172.19.0.1 - - [02/Dec/2026:04:07:14 +0000] "POST /api/runner/execute HTTP/1.1" 200 22 "-" "Python-urllib/3.12"

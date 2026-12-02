@@ -3,10 +3,10 @@
   "benign_iterations": 20,
   "attack_rounds": 5,
   "attacks": {
-    "poc/poc_a01_access_control.sh": [
+    "poc/poc_a01_access_control.py": [
       "D-1"
     ],
-    "poc/poc_a08_integrity.sh": [
+    "poc/poc_a08_integrity.py": [
       "D-1",
       "D-2"
     ],

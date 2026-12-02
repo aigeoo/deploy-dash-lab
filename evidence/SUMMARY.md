@@ -1,6 +1,6 @@
 # Evidence summary
 
-Captured 2026-12-01 20:19 UTC from commit `91c1efd` with `make evidence`.
+Captured 2026-12-02 04:09 UTC from commit `8eebf92` with `make evidence`.
 
 | Finding | Fix | Weakness | Vulnerable build | Hardened build | Own fix only |
 | --- | --- | --- | --- | --- | --- |

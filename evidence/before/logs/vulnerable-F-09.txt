@@ -1,4 +1,3 @@
-AccessKeyId: AKIA-FAKE-9876543210
-PoC A10: SSRF from runner to metadata service succeeded
-
-PoC A10: flat network + SSRF from runner to metadata: SUCCESS
+== A10: read the cloud credential from inside the runner
+recovered credential: AKIA-FAKE-9876543210
+SUCCESS: runner reached the metadata service and read the credential

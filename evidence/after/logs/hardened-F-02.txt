@@ -1,10 +1,5 @@
-ciphertext: 16d8bb6ac31ce83b4a347088eb466d7e900ac91d758b3ee9703be85fb0619807cfa6067f0f8cec288c
-distinct 8-byte blocks: 6/6 (ECB leaks equality)
-decrypted credential: 'r��\x06�e�Z.Q\x00�?\t\x1f�o�q\x1a�Z�\x14^�3�\x18�f��v\x13`��I�'
-Traceback (most recent call last):
-  File "./poc/poc_a02_crypto.py", line 34, in <module>
-    main()
-  File "./poc/poc_a02_crypto.py", line 29, in main
-    assert b"AKIA-FAKE" in plain, "credential not recovered - PoC failed"
-           ^^^^^^^^^^^^^^^^^^^^^
-AssertionError: credential not recovered - PoC failed
+== A02: read the vault blob and recover it offline
+cipher reported by server: aes-256-gcm
+distinct 8-byte blocks: 6/6 (equality leaks under ECB)
+offline decryption with the image key: "t&�47ǟ\rjq�\x05X��\x19�C�Z�\x06��u\x1f\r\x14\u0605�g'?T\x04���ل"
+BLOCKED: credential not recovered; the image key does not decrypt the blob

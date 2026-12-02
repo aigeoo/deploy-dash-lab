@@ -1,7 +1,7 @@
-{"actor": "alice", "created_at": 1796156224, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.proposed", "id": 1}
-{"actor": "bob", "created_at": 1796156224, "detail": "{\"deploy_id\": 2}", "event_type": "deploy.approved", "id": 2}
-{"actor": "svc-ci", "created_at": 1796156225, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.executed", "id": 3}
-{"actor": "alice", "created_at": 1796156225, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.proposed", "id": 4}
-{"actor": "svc-ci", "created_at": 1796156225, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.executed", "id": 5}
-{"actor": "alice", "created_at": 1796156226, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.proposed", "id": 6}
-{"actor": "svc-ci", "created_at": 1796156226, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.executed", "id": 7}
+{"actor": "alice", "created_at": 1796184433, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.proposed", "id": 1}
+{"actor": "bob", "created_at": 1796184433, "detail": "{\"deploy_id\": 2}", "event_type": "deploy.approved", "id": 2}
+{"actor": "svc-ci", "created_at": 1796184433, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.executed", "id": 3}
+{"actor": "alice", "created_at": 1796184434, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.proposed", "id": 4}
+{"actor": "svc-ci", "created_at": 1796184434, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.executed", "id": 5}
+{"actor": "alice", "created_at": 1796184434, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.proposed", "id": 6}
+{"actor": "svc-ci", "created_at": 1796184434, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.executed", "id": 7}

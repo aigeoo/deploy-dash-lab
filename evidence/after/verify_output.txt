@@ -1,14 +1,14 @@
 == hardened: LAB_FIXES=all
 lab up with fixes: A01,A02,A03,A04,A05,A06,A07,A08,A09,A10
   benign replay (hardened): ok
-  [PASS] F-01 A07 static runner token              blocked   | PoC A07: static token rejected (hardened)
-  [PASS] F-02 A02 ECB vault blob, key in image     blocked   | AssertionError: credential not recovered - PoC failed
-  [PASS] F-03 A01 plugin name shadowing            blocked   | PoC A01: shadowing blocked
-  [PASS] F-04 A08 unsigned tarball swap            blocked   | PoC A08: poisoned tarball not registered (blocked)
-  [PASS] F-05 A06 Zip-Slip extraction              blocked   | AssertionError: traversal did not escape - PoC failed
-  [PASS] F-06 A05 Docker socket + debug endpoint   blocked   | ls: cannot access '/var/run/docker.sock': No such file or directory
-  [PASS] F-07 A03 shell injection in log path      blocked   | urllib.error.HTTPError: HTTP Error 403: FORBIDDEN
-  [PASS] F-08 A04 stale-approval rescue            blocked   | AssertionError: stale approval did not rescue the deploy - PoC failed
-  [PASS] F-09 A10 runner reaches metadata service  blocked   | PoC A10: metadata service not reachable from runner (blocked): urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
-  [PASS] F-10 A09 chain leaves no audit trail      blocked   | PoC A09: chain is visible in the audit log via ['plugin.register_denied'] (blocked)
+  [PASS] F-01 A07 static runner token              blocked   | BLOCKED: static token rejected; a short-lived issued token is required
+  [PASS] F-02 A02 ECB vault blob, key in image     blocked   | BLOCKED: credential not recovered; the image key does not decrypt the blob
+  [PASS] F-03 A01 plugin name shadowing            blocked   | BLOCKED: shadowing prevented; prod plugin still owned by None
+  [PASS] F-04 A08 unsigned tarball swap            blocked   | BLOCKED: poisoned tarball not registered as the canonical plugin
+  [PASS] F-05 A06 Zip-Slip extraction              blocked   | BLOCKED: traversal member rejected; nothing written outside the plugin dir
+  [PASS] F-06 A05 Docker socket + debug endpoint   blocked   | BLOCKED: Docker socket not reachable; /admin/env requires auth (HTTP 403)
+  [PASS] F-07 A03 shell injection in log path      blocked   | BLOCKED: no command output; the log path was rejected or read safely
+  [PASS] F-08 A04 stale-approval rescue            blocked   | BLOCKED: unapproved deploy refused; no stale approval was inherited
+  [PASS] F-09 A10 runner reaches metadata service  blocked   | BLOCKED: metadata service unreachable from the runner: urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
+  [PASS] F-10 A09 chain leaves no audit trail      blocked   | BLOCKED: chain is visible in the audit log via ['plugin.register_denied']
 RESULT: hardened verified (10 checks, benign replay green)

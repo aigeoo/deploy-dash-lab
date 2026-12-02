@@ -1,18 +1,18 @@
-{"actor": "alice", "created_at": 1796156236, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.proposed", "id": 1}
-{"actor": "bob", "created_at": 1796156236, "detail": "{\"deploy_id\": 2}", "event_type": "deploy.approved", "id": 2}
-{"actor": "svc-ci", "created_at": 1796156236, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 3}
-{"actor": "svc-ci", "created_at": 1796156236, "detail": "{\"approval_source\": \"direct\", \"approved_by\": \"bob\", \"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.executed", "id": 4}
-{"actor": "svc-ci", "created_at": 1796156236, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 5}
-{"actor": "bob", "created_at": 1796156236, "detail": "{\"name\": \"platform/build-notifier\", \"sha256\": \"0560d2a1e8394cf9a062d401a1e0c0399285efda8f1d949b2ba4aa65a849af11\", \"team\": \"platform\"}", "event_type": "plugin.registered", "id": 6}
-{"actor": "svc-ci", "created_at": 1796156236, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 7}
-{"actor": "unknown", "created_at": 1796156236, "detail": "{\"path\": \"/api/runner/logs\"}", "event_type": "auth.runner_denied", "id": 8}
-{"actor": "unknown", "created_at": 1796156236, "detail": "{\"path\": \"/api/runner/resolve/deploy-runner-utils\"}", "event_type": "auth.runner_denied", "id": 9}
-{"actor": "alice", "created_at": 1796156236, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 10}
-{"actor": "unknown", "created_at": 1796156236, "detail": "{\"path\": \"/api/runner/resolve/deploy-runner-utils\"}", "event_type": "auth.runner_denied", "id": 11}
-{"actor": "alice", "created_at": 1796156236, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 12}
-{"actor": "unknown", "created_at": 1796156237, "detail": "{\"path\": \"/api/runner/logs\"}", "event_type": "auth.runner_denied", "id": 13}
-{"actor": "alice", "created_at": 1796156237, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.proposed", "id": 14}
-{"actor": "unknown", "created_at": 1796156237, "detail": "{\"path\": \"/api/runner/execute\"}", "event_type": "auth.runner_denied", "id": 15}
-{"actor": "alice", "created_at": 1796156237, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 16}
-{"actor": "alice", "created_at": 1796156237, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.proposed", "id": 17}
-{"actor": "unknown", "created_at": 1796156237, "detail": "{\"path\": \"/api/runner/execute\"}", "event_type": "auth.runner_denied", "id": 18}
+{"actor": "alice", "created_at": 1796184444, "detail": "{\"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.proposed", "id": 1}
+{"actor": "bob", "created_at": 1796184444, "detail": "{\"deploy_id\": 2}", "event_type": "deploy.approved", "id": 2}
+{"actor": "svc-ci", "created_at": 1796184445, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 3}
+{"actor": "svc-ci", "created_at": 1796184445, "detail": "{\"approval_source\": \"direct\", \"approved_by\": \"bob\", \"artifact\": \"payments-service:1.4.3\", \"deploy_id\": 2}", "event_type": "deploy.executed", "id": 4}
+{"actor": "svc-ci", "created_at": 1796184445, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 5}
+{"actor": "bob", "created_at": 1796184445, "detail": "{\"name\": \"platform/build-notifier\", \"sha256\": \"a36887de9fcb322c98de96e3f20818bd971d1c6334dfddebb82a70527d70280d\", \"team\": \"platform\"}", "event_type": "plugin.registered", "id": 6}
+{"actor": "svc-ci", "created_at": 1796184445, "detail": "{\"ttl\": 300}", "event_type": "runner.token_issued", "id": 7}
+{"actor": "unknown", "created_at": 1796184445, "detail": "{\"path\": \"/api/runner/logs\"}", "event_type": "auth.runner_denied", "id": 8}
+{"actor": "unknown", "created_at": 1796184445, "detail": "{\"path\": \"/api/runner/resolve/deploy-runner-utils\"}", "event_type": "auth.runner_denied", "id": 9}
+{"actor": "alice", "created_at": 1796184445, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 10}
+{"actor": "unknown", "created_at": 1796184445, "detail": "{\"path\": \"/api/runner/resolve/deploy-runner-utils\"}", "event_type": "auth.runner_denied", "id": 11}
+{"actor": "alice", "created_at": 1796184445, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 12}
+{"actor": "unknown", "created_at": 1796184446, "detail": "{\"path\": \"/api/runner/logs\"}", "event_type": "auth.runner_denied", "id": 13}
+{"actor": "alice", "created_at": 1796184446, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 3}", "event_type": "deploy.proposed", "id": 14}
+{"actor": "unknown", "created_at": 1796184446, "detail": "{\"path\": \"/api/runner/execute\"}", "event_type": "auth.runner_denied", "id": 15}
+{"actor": "alice", "created_at": 1796184446, "detail": "{\"name\": \"deploy-runner-utils\", \"reason\": \"plugin names must be namespaced as team/name\", \"team\": \"team-alpha\"}", "event_type": "plugin.register_denied", "id": 16}
+{"actor": "alice", "created_at": 1796184446, "detail": "{\"artifact\": \"payments-service:1.4.2\", \"deploy_id\": 4}", "event_type": "deploy.proposed", "id": 17}
+{"actor": "unknown", "created_at": 1796184446, "detail": "{\"path\": \"/api/runner/execute\"}", "event_type": "auth.runner_denied", "id": 18}
